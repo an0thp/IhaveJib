@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>หมวดหมู่สินค้า JIB</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/global-shell.css">
+  <link rel="stylesheet" href="css/site-header.css">
+  <link rel="stylesheet" href="css/account.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/category.css">
+  <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body class="category-page">
+  <div class="sets-topbar">
+    <div class="sets-topbar-inner">
+      <div class="sets-topbar-left">
+        <a href="tel:020174444"><img src="assets/images/icons/phone-call.svg" alt="">02-017-4444 (24 ชม.)</a>
+        <span>บริษัท เจ.ไอ.บี. คอมพิวเตอร์ กรุ๊ป จำกัด (สำนักงานใหญ่)</span>
+      </div>
+      <a class="sets-nearby-store" href="contact.html"><img src="assets/images/icons/map-pin-2.svg" alt="">ค้นหาร้านค้าใกล้คุณ <span>›</span></a>
+    </div>
+  </div>
+  <header class="site-main-header">
+    <div class="site-main-header-inner">
+      <a class="site-main-logo" href="index.html" aria-label="หน้าแรก JIB"><img src="assets/images/logo_c.png" alt="JIB"></a>
+      <form id="category-search-form" class="site-main-search" role="search"><button type="submit" aria-label="ค้นหา"><img src="assets/images/icons/search.svg" alt=""></button><input id="category-search" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า"></form>
+      <div class="site-main-actions" aria-label="เมนูลัด">
+        <button id="checkTrackingNumber" class="site-header-action" type="button" aria-label="เช็คสถานะการจัดส่ง"><img src="assets/images/icons/truck.svg" alt=""></button>
+        <button class="site-header-action" type="button" aria-label="เข้าสู่ระบบ"><img src="assets/images/icons/user.svg" alt=""></button>
+        <button name="button_cart" class="site-header-action site-cart-trigger" type="button" aria-label="ตะกร้าสินค้า"><img src="assets/images/icons/bag.svg" alt=""></button>
+      </div>
+    </div>
+  </header>
+  <nav class="sets-nav" aria-label="เมนูหลัก">
+    <div class="sets-nav-inner">
+      <div class="sets-category-holder"><button class="sets-category-toggle" type="button"><img src="assets/images/icons/categories.svg" alt=""><span>หมวดหมู่สินค้า</span><span>›</span></button></div>
+      <div class="sets-nav-links"><a href="index.html">หน้าแรก</a><a href="computer-sets.html">คอมพิวเตอร์เซต</a><a href="diy.html">จัดสเปกคอม</a><a href="blog.html">บทความ</a><a href="contact.html">ติดต่อเรา</a><a href="about.html">เกี่ยวกับเรา</a></div>
+    </div>
+  </nav>
+
+  <main class="category-main">
+    <section class="category-hero">
+      <div class="category-hero-copy">
+        <p class="category-eyebrow">CATEGORY</p>
+        <h1 id="category-title">หมวดหมู่สินค้า</h1>
+        <p id="category-description">เลือกสินค้าไอทีจาก JIB ให้เหมาะกับการใช้งานของคุณ</p>
+      </div>
+      <img id="category-hero-image" src="assets/images/jib_banner_1.jpg" alt="สินค้า JIB">
+    </section>
+
+    <section class="category-toolbar" aria-label="ตัวเลือกสินค้า">
+      <div>
+        <h2 id="category-list-title">รายการสินค้า</h2>
+        <p id="category-count" role="status"></p>
+      </div>
+      <label>เรียงตาม
+        <select id="category-sort"><option value="price-asc">ราคาต่ำ-สูง</option><option value="price-desc">ราคาสูง-ต่ำ</option><option value="name">ชื่อสินค้า</option></select>
+      </label>
+      <div class="category-view-buttons" aria-label="รูปแบบการแสดงผล"><button class="is-active" type="button" data-view="grid" aria-label="แบบตาราง">▦</button><button type="button" data-view="list" aria-label="แบบรายการ">☰</button></div>
+    </section>
+
+    <section id="category-products" class="category-products" aria-label="รายการสินค้า"></section>
+    <p id="category-empty" class="category-empty" hidden>ไม่พบสินค้าในหมวดหมู่นี้</p>
+  </main>
+
+  <footer class="category-footer">
+    <img src="assets/images/logo_c.png" alt="JIB">
+    <div><strong>บริษัท เจ.ไอ.บี. คอมพิวเตอร์ กรุ๊ป จำกัด (สำนักงานใหญ่)</strong><p>เลขที่ 21 ถนนพหลโยธิน แขวงสนามบิน เขตดอนเมือง กรุงเทพมหานคร 10210</p><p>โทรศัพท์ 02-017-4444 ให้บริการทุกวัน ตลอด 24 ชั่วโมง</p></div>
+    <nav><a href="about.html">เกี่ยวกับเรา</a><a href="contact.html">ติดต่อเรา</a><a href="blog.html">บทความ</a></nav>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/category.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/product-routing.js?v=20261126-3"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

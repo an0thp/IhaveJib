@@ -172,16 +172,56 @@ function initAllCarousels() {
     const slides = Array.from(tray.querySelectorAll(":scope > .slide___3-Nqo"));
     if (slides.length <= 1) return;
 
-    const backBtn = carouselEl.querySelector(".carousel__back-button");
-    const nextBtn = carouselEl.querySelector(".carousel__next-button");
-    const dots = Array.from(
+    const isYoutube = carouselEl.classList.contains("eqtdhg");
+    let backBtn = carouselEl.querySelector(".carousel__back-button");
+    let nextBtn = carouselEl.querySelector(".carousel__next-button");
+
+    if (isYoutube && (!backBtn || !nextBtn)) {
+      const makeArrow = (direction) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = `carousel__${direction === "left" ? "back" : "next"}-button arrow-button ${direction}-arrow-class`;
+        button.setAttribute("aria-label", direction === "left" ? "วิดีโอก่อนหน้า" : "วิดีโอถัดไป");
+        button.innerHTML = direction === "left"
+          ? '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M18.4 10H6l5.7-5.7-1.4-1.4L2.2 11l8.1 8.1 1.4-1.4L6 12h12.4z"/></svg>'
+          : '<svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3.6 12H16l-5.7 5.7 1.4 1.4 8.1-8.1-8.1-8.1-1.4 1.4L16 10H3.6z"/></svg>';
+        carouselEl.appendChild(button);
+        return button;
+      };
+      backBtn ||= makeArrow("left");
+      nextBtn ||= makeArrow("right");
+    }
+    let dots = Array.from(
       carouselEl.querySelectorAll(".carousel__dot-group .dot"),
     );
 
     const totalSlides = slides.length;
-    const trayWidthPct = parseFloat(tray.style.width) || 100;
-    const visibleSlides = (totalSlides * 100) / trayWidthPct;
-    const maxIndex = Math.max(0, Math.ceil(totalSlides - visibleSlides));
+    const desktopTrayWidthPct = parseFloat(tray.style.width) || 100;
+    const desktopVisibleSlides = (totalSlides * 100) / desktopTrayWidthPct;
+    const isNewArrivals = carouselEl.id === "new-arrivals-carousel";
+    const isByOrder = carouselEl.classList.contains("by-order-carousel");
+    const isCategoryBanner = carouselEl.classList.contains("category-banner-carousel");
+    const isAccessories = carouselEl.classList.contains("wAZkf");
+    const isResponsiveProductRail = isNewArrivals || isByOrder || isYoutube || isCategoryBanner || isAccessories;
+
+    if (isByOrder && !dots.length) {
+      const dotGroup = document.createElement("div");
+      dotGroup.className = "carousel__dot-group custom-dot carousel-dot by-order-mobile-dots";
+      dotGroup.setAttribute("aria-label", "ตำแหน่งสินค้า By order");
+      const pageCount = Math.ceil(totalSlides / 2);
+      for (let page = 0; page < pageCount; page++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "dot";
+        dot.setAttribute("aria-label", `ไปยังชุดสินค้า By order ที่ ${page + 1}`);
+        dotGroup.appendChild(dot);
+      }
+      carouselEl.appendChild(dotGroup);
+      dots = Array.from(dotGroup.querySelectorAll(".dot"));
+    }
+
+    let visibleSlides = desktopVisibleSlides;
+    let maxIndex = Math.max(0, Math.ceil(totalSlides - visibleSlides));
     const stepPct = 100 / totalSlides;
 
     let currentIndex = 0;
@@ -195,14 +235,37 @@ function initAllCarousels() {
       tray.style.transform = `translateX(${offsetPct}%) translateX(0px)`;
 
       if (dots.length) {
+        const activeDot = isByOrder ? Math.floor(currentIndex / 2) : currentIndex;
         dots.forEach((d, i) =>
-          d.classList.toggle("dot-active", i === currentIndex),
+          d.classList.toggle("dot-active", i === activeDot),
         );
       }
     }
 
+    function applyResponsiveLayout() {
+      if (!isResponsiveProductRail) return;
+      visibleSlides = window.matchMedia("(max-width: 900px)").matches
+        ? (isYoutube || isCategoryBanner ? 1 : 2)
+        : desktopVisibleSlides;
+      maxIndex = Math.max(0, Math.ceil(totalSlides - visibleSlides));
+      tray.style.width = `${(totalSlides / visibleSlides) * 100}%`;
+      slides.forEach((slide) => {
+        slide.style.width = `${100 / totalSlides}%`;
+      });
+      goTo(Math.min(currentIndex, maxIndex));
+    }
+
     // Reset to slide 0 on load so no banner starts mid-transition
     goTo(0);
+    applyResponsiveLayout();
+
+    if (isResponsiveProductRail) {
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(applyResponsiveLayout, 120);
+      });
+    }
 
     if (backBtn) {
       backBtn.removeAttribute("disabled");
@@ -220,13 +283,34 @@ function initAllCarousels() {
       });
     }
 
+    if (isResponsiveProductRail) {
+      let touchStartX = null;
+      carouselEl.addEventListener("touchstart", (event) => {
+        touchStartX = event.touches[0]?.clientX ?? null;
+      }, { passive: true });
+      carouselEl.addEventListener("touchend", (event) => {
+        if (touchStartX === null) return;
+        const touchEndX = event.changedTouches[0]?.clientX ?? touchStartX;
+        const distance = touchEndX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(distance) < 40) return;
+        goTo(currentIndex + (distance < 0 ? 1 : -1));
+      }, { passive: true });
+    }
+
     dots.forEach((dot, dIdx) => {
       dot.style.cursor = "pointer";
-      dot.addEventListener("click", () => goTo(dIdx));
+      dot.addEventListener("click", () => goTo(isByOrder ? dIdx * 2 : dIdx));
     });
 
     // Auto-play banner carousels with dots
-    if (dots.length > 1 && cIdx > 0) {
+    if (isCategoryBanner) {
+      setInterval(() => {
+        if (!document.hidden && window.matchMedia("(max-width: 900px)").matches) {
+          goTo(currentIndex + 1);
+        }
+      }, 4200);
+    } else if (!isByOrder && dots.length > 1 && cIdx > 0) {
       setInterval(
         () => {
           goTo(currentIndex + 1);
@@ -263,29 +347,75 @@ function initSpecialDealsCarousel() {
   }
 
   const totalSlides = originalCount + cloneCount;
-  // 1 slide = 22.2222% of container width (original 10 slides = 222.222%)
-  const singleSlidePctOfContainer = 22.2222;
-  const newTrayWidthPct = singleSlidePctOfContainer * totalSlides;
-  const slideWidthInTray = (100 / totalSlides) + "%";
-
-  tray.style.width = newTrayWidthPct + "%";
-  tray.querySelectorAll(":scope > .slide___3-Nqo").forEach((s) => {
-    s.style.width = slideWidthInTray;
-  });
-
   const stepPct = 100 / totalSlides;
   let currentIndex = 0;
   let isTransitioning = false;
   let autoPlayTimer = null;
+  let visibleSlides = 4.5;
+
+  const mobileDots = document.createElement("div");
+  mobileDots.className = "special-deals-mobile-dots";
+  mobileDots.setAttribute("aria-label", "ตำแหน่งสินค้า Special deals");
+  carousel.appendChild(mobileDots);
 
   const TRANSITION_DURATION = 650; // ms: เลื่อนอย่างนุ่มนวล เห็นแอนิเมชันชัดเจน
-  const INTERVAL_MS = 2000;         // 2000 ms = เลื่อนทุกๆ 2 วินาที
+  const INTERVAL_MS = window.matchMedia("(max-width: 900px)").matches ? 4500 : 2000;
 
   tray.style.transition = `transform ${TRANSITION_DURATION / 1000}s cubic-bezier(0.25, 1, 0.5, 1)`;
   tray.style.willChange = "transform";
 
   function updateTransform() {
     tray.style.transform = `translateX(${-currentIndex * stepPct}%) translateX(0px)`;
+    updateDots();
+  }
+
+  function updateDots() {
+    if (!mobileDots.children.length) return;
+    const normalizedIndex = ((currentIndex % originalCount) + originalCount) % originalCount;
+    const activePage = Math.min(
+      mobileDots.children.length - 1,
+      Math.floor(normalizedIndex / Math.max(1, Math.floor(visibleSlides))),
+    );
+    Array.from(mobileDots.children).forEach((dot, index) => {
+      const isActive = index === activePage;
+      dot.classList.toggle("is-active", isActive);
+      dot.setAttribute("aria-current", isActive ? "true" : "false");
+    });
+  }
+
+  function rebuildDots() {
+    mobileDots.replaceChildren();
+    const cardsPerPage = Math.max(1, Math.floor(visibleSlides));
+    const pageCount = Math.ceil(originalCount / cardsPerPage);
+
+    for (let page = 0; page < pageCount; page++) {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "special-deals-mobile-dot";
+      dot.setAttribute("aria-label", `ไปยังชุดสินค้าที่ ${page + 1}`);
+      dot.addEventListener("click", () => {
+        if (isTransitioning) return;
+        currentIndex = page * cardsPerPage;
+        tray.style.transition = `transform ${TRANSITION_DURATION / 1000}s cubic-bezier(0.25, 1, 0.5, 1)`;
+        updateTransform();
+        startAutoPlay();
+      });
+      mobileDots.appendChild(dot);
+    }
+    updateDots();
+  }
+
+  function applyResponsiveLayout() {
+    if (window.matchMedia("(max-width: 600px)").matches) visibleSlides = 2;
+    else if (window.matchMedia("(max-width: 900px)").matches) visibleSlides = 2;
+    else visibleSlides = 4.5;
+
+    tray.style.width = `${(totalSlides / visibleSlides) * 100}%`;
+    tray.querySelectorAll(":scope > .slide___3-Nqo").forEach((slide) => {
+      slide.style.width = `${100 / totalSlides}%`;
+    });
+    rebuildDots();
+    updateTransform();
   }
 
   function nextSlide() {
@@ -324,6 +454,12 @@ function initSpecialDealsCarousel() {
     isTransitioning = false;
   });
 
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(applyResponsiveLayout, 120);
+  });
+
   function startAutoPlay() {
     stopAutoPlay();
     autoPlayTimer = setInterval(nextSlide, INTERVAL_MS);
@@ -357,6 +493,8 @@ function initSpecialDealsCarousel() {
       startAutoPlay();
     });
   }
+
+  applyResponsiveLayout();
 
   // เริ่มต้นการเลื่อนอัตโนมัติ
   startAutoPlay();
@@ -814,7 +952,8 @@ function initAccessoriesSectionTabs() {
         [];
       if (tray && items.length > 0) {
         const pct = (100 / items.length).toFixed(4);
-        tray.style.width = `${(items.length / 4.5) * 100}%`;
+        const visibleItems = window.matchMedia("(max-width: 900px)").matches ? 2 : 4.5;
+        tray.style.width = `${(items.length / visibleItems) * 100}%`;
         tray.style.transform = "translateX(0%) translateX(0px)";
         tray.innerHTML = items
           .map(

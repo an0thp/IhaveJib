@@ -149,9 +149,10 @@ function renderDiyProducts() {
   diyElements.productGrid.innerHTML = products.map(product => {
     const selected = product.id === selectedId;
     const specs = diyProductSpecs(product);
+    const localProductUrl = `product.html?id=${encodeURIComponent(product.id)}`;
     return `<article class="diy-product-card${selected ? " is-selected" : ""}">
-      <a class="diy-product-image" href="${diyEscape(product.url)}" target="_blank" rel="noopener"><img loading="lazy" src="${diyEscape(product.image)}" alt="${diyEscape(product.name)}"></a>
-      <a class="diy-product-name" href="${diyEscape(product.url)}" target="_blank" rel="noopener"><h3 title="${diyEscape(product.name)}">${diyEscape(product.name)}</h3></a>
+      <a class="diy-product-image" href="${localProductUrl}"><img loading="lazy" src="${diyEscape(product.image)}" alt="${diyEscape(product.name)}"></a>
+      <a class="diy-product-name" href="${localProductUrl}"><h3 title="${diyEscape(product.name)}">${diyEscape(product.name)}</h3></a>
       <div class="diy-product-specs">${specs.map(([label, value]) => `<div><span>${diyEscape(label)}</span><strong>${diyEscape(value)}</strong></div>`).join("")}</div>
       <div class="diy-product-bottom"><strong class="diy-product-price">${diyMoney(product.price)}</strong><button type="button" data-select-product="${diyEscape(product.id)}" aria-label="${selected ? "นำสินค้าออกจากชุด" : "เพิ่มสินค้าเข้าชุด"}">${selected ? "✓" : "+"}</button></div>
     </article>`;

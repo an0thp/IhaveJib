@@ -180,10 +180,261 @@
 }
 
 @media (max-width: 480px) {
-  .diy-category-list { grid-template-columns: 1fr; }
-  .diy-page .diy-category-row:nth-child(odd) { border-right: 0; }
-  .diy-product-grid { grid-template-columns: 1fr; }
-  .diy-product-image img { height: 150px; }
+  .diy-main {
+    padding: 18px 10px 44px;
+  }
+
+  .diy-hero {
+    min-height: 76px;
+    height: 76px;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-content: stretch;
+    border-radius: 8px;
+  }
+
+  .diy-hero::before {
+    background: linear-gradient(90deg, rgba(0, 0, 0, .98) 0 43%, rgba(0, 0, 0, .34) 75%, rgba(0, 0, 0, .08));
+  }
+
+  .diy-hero-copy {
+    display: flex;
+    justify-content: center;
+    padding: 11px 4px 10px 10px;
+  }
+
+  .diy-hero-kicker {
+    margin-bottom: 3px;
+    font-size: 7px;
+    letter-spacing: .08em;
+  }
+
+  .diy-hero h1 {
+    font-size: 13px;
+    line-height: 1.16;
+  }
+
+  .diy-hero p,
+  .diy-hero-copy > a {
+    display: none;
+  }
+
+  .diy-hero-products {
+    position: relative;
+    z-index: 1;
+    height: 76px;
+    padding: 4px 7px;
+    gap: 0;
+  }
+
+  .diy-hero-products img {
+    width: 34%;
+    max-height: 68px;
+    object-fit: contain;
+  }
+
+  .diy-intro {
+    display: block;
+    padding: 14px 2px 10px;
+  }
+
+  .diy-intro h2 {
+    margin-bottom: 5px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .diy-intro p {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .diy-intro > a {
+    display: none;
+  }
+
+  .diy-builder {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .diy-mode-row {
+    padding: 0 0 12px;
+  }
+
+  .diy-mode-row > div:first-child {
+    width: 100%;
+  }
+
+  .diy-label {
+    display: none;
+  }
+
+  .diy-mode-switch {
+    width: 250px;
+    max-width: 100%;
+    border-radius: 999px;
+    padding: 3px;
+    background: #eef1f5;
+  }
+
+  .diy-page .diy-mode-switch button {
+    min-height: 32px;
+    font-size: 11px;
+  }
+
+  .diy-source-note {
+    font-size: 10px;
+  }
+
+  .diy-builder-layout {
+    gap: 16px;
+  }
+
+  .diy-summary {
+    display: block;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .diy-total-card {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    padding: 11px 16px;
+    background: #fff;
+  }
+
+  .diy-total-card::before {
+    content: "←  ดูรายการจัดสเปกคอม";
+    color: #4b566b;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .diy-total-card > div,
+  .diy-total-card > p,
+  .diy-category-list,
+  .diy-build-button,
+  .diy-reset-button {
+    display: none !important;
+  }
+
+  .diy-products {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .diy-products-head {
+    min-height: 56px;
+    border: 0;
+    border-radius: 8px 8px 0 0;
+    padding: 12px 15px 4px;
+    background: #fff;
+  }
+
+  .diy-products-head > div {
+    gap: 8px;
+  }
+
+  .diy-current-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .diy-products-head p {
+    display: none;
+  }
+
+  .diy-products-head h2 {
+    font-size: 17px;
+  }
+
+  .diy-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 112px;
+    gap: 9px 8px;
+    border: 0;
+    border-radius: 0 0 8px 8px;
+    padding: 9px 15px 15px;
+  }
+
+  .diy-search,
+  .diy-sort {
+    width: auto;
+    min-width: 0;
+    height: 38px;
+  }
+
+  .diy-sort {
+    grid-column: 2;
+  }
+
+  .diy-filter-chips {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 6px;
+  }
+
+  .diy-page .diy-filter-chip select {
+    max-width: 145px;
+    height: 29px;
+    font-size: 10px;
+  }
+
+  .diy-product-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 0;
+    background: transparent;
+  }
+
+  .diy-product-card {
+    min-height: 470px;
+    padding: 18px 16px 15px;
+    border-radius: 8px;
+  }
+
+  .diy-product-image {
+    height: 280px;
+  }
+
+  .diy-product-image img {
+    height: 260px;
+  }
+
+  .diy-product-name {
+    min-height: 48px;
+  }
+
+  .diy-product-card h3 {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  .diy-product-specs > div {
+    min-height: 31px;
+    font-size: 10px;
+  }
+
+  .diy-product-specs strong {
+    font-size: 10px;
+  }
+
+  .diy-product-price {
+    font-size: 14px;
+  }
+
   .diy-dialog-actions { flex-direction: column-reverse; }
 }
 

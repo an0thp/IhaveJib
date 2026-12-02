@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/site-header.css">
   <link rel="stylesheet" href="css/account.css">
   <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body class="sets-page">
   <div class="sets-topbar">
@@ -42,18 +43,33 @@
     </div>
   </nav>
   <main class="cart-page-main">
+    <nav class="cart-checkout-steps" aria-label="ขั้นตอนการสั่งซื้อ">
+      <span class="is-active">1. ตะกร้าสินค้า</span>
+      <a href="checkout.html#details">2. รายละเอียด</a>
+      <a href="checkout.html#payment">3. ชำระเงิน</a>
+    </nav>
     <div class="cart-page-heading"><h1>ตะกร้าสินค้า</h1><span id="cart-page-count">0 ชิ้น</span></div>
     <div class="cart-page-layout">
       <section id="cart-page-items" class="cart-page-list" aria-label="รายการสินค้าในตะกร้า"></section>
       <aside class="cart-page-summary" aria-label="สรุปคำสั่งซื้อ">
-        <h2>สรุปคำสั่งซื้อ</h2>
-        <div class="cart-summary-row"><span>ยอดรวมสินค้า</span><strong id="cart-page-subtotal">฿0.00</strong></div>
-        <div class="cart-summary-row"><span>ค่าจัดส่ง</span><strong>ฟรี</strong></div>
-        <div class="cart-summary-row is-total"><span>ยอดชำระ</span><strong id="cart-page-total">฿0.00</strong></div>
-        <button id="cart-page-checkout" class="cart-page-checkout" type="button">ดำเนินการสั่งซื้อ</button>
+        <h2>ยอดรวมทั้งหมด</h2>
+        <div class="cart-summary-row"><span>ค่าจัดส่ง:</span><strong>฿0.00</strong></div>
+        <div class="cart-summary-row"><span>ราคาก่อนภาษี:</span><strong id="cart-page-before-tax">฿0.00</strong></div>
+        <div class="cart-summary-row"><span>ภาษี VAT 7%:</span><strong id="cart-page-vat">฿0.00</strong></div>
+        <div class="cart-summary-row"><span>ส่วนลดทั้งหมด:</span><strong>฿0.00</strong></div>
+        <div class="cart-summary-row is-total"><span>ยอดรวม</span><strong id="cart-page-total">฿0.00</strong></div>
+        <small>ยอดรวม (รวมภาษีมูลค่าเพิ่ม)</small>
+        <button id="cart-page-checkout" class="cart-page-checkout" type="button">ดำเนินการต่อ</button>
+        <div class="cart-page-benefits">
+          <p><img src="assets/images/icons/truck.svg" alt=""><span><strong>ส่งฟรีทั่วไทย</strong><small>ช้อปครบ 5,000 บาทขึ้นไป</small></span></p>
+          <p><img src="assets/images/icons/payment.svg" alt=""><span><strong>ผ่อนสูงสุด 10 เดือน</strong><small>ผ่อนได้เลย เพียงแค่มีบัตรเครดิต</small></span></p>
+          <p><img src="assets/images/icons/bag.svg" alt=""><span><strong>รับของที่ร้านลด 1,000.-</strong><small>รับสินค้าเองที่ร้านเพื่อรับส่วนลด</small></span></p>
+          <p><img src="assets/images/icons/truck.svg" alt=""><span><strong>เปลี่ยนคืนง่าย</strong><small>ภายใน 7 วัน ตามเงื่อนไขบริษัท</small></span></p>
+        </div>
       </aside>
     </div>
   </main>
+  <footer class="cart-mobile-footer"><img src="assets/images/logo_c.png" alt="JIB"><p>บริษัท เจ.ไอ.บี. คอมพิวเตอร์ กรุ๊ป จำกัด (สำนักงานใหญ่)</p><h2>เกี่ยวกับเรา</h2><a href="contact.html">ติดต่อเรา</a><a href="about.html">เกี่ยวกับเรา</a><h2>บริการลูกค้า</h2><a href="contact.html">การจัดส่งสินค้า</a><a href="contact.html">การรับประกันสินค้า</a><h2>ติดต่อเรา</h2><p>โทรศัพท์: 02-017-4444</p><p>Copyright © 2026 www.jib.co.th</p></footer>
   <script src="js/account.js"></script>
   <script src="js/product-routing.js?v=20261126-3"></script>
   <script src="js/cart.js"></script>

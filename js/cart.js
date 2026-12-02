@@ -109,12 +109,15 @@
   const renderPageCart = () => {
     const pageItems = document.getElementById("cart-page-items");
     const pageCount = document.getElementById("cart-page-count");
-    const pageSubtotal = document.getElementById("cart-page-subtotal");
+    const pageBeforeTax = document.getElementById("cart-page-before-tax");
+    const pageVat = document.getElementById("cart-page-vat");
     const pageTotal = document.getElementById("cart-page-total");
     if (!pageItems) return;
     pageItems.innerHTML = items.length ? items.map(itemTemplate).join("") : emptyTemplate();
     pageCount.textContent = `${totalQuantity()} ชิ้น`;
-    pageSubtotal.textContent = money(totalPrice());
+    const beforeTax = totalPrice() / 1.07;
+    if (pageBeforeTax) pageBeforeTax.textContent = money(beforeTax);
+    if (pageVat) pageVat.textContent = money(totalPrice() - beforeTax);
     pageTotal.textContent = money(totalPrice());
   };
 

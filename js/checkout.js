@@ -8,9 +8,15 @@
   document.addEventListener("DOMContentLoaded", () => {
     const list = document.getElementById("checkout-items");
     list.innerHTML = items.length ? items.map((item) => `<article class="checkout-item"><img src="${escapeHtml(item.image)}" alt=""><div><h3>${escapeHtml(item.title)}</h3><span>${money(item.price)} × ${item.quantity}</span></div><strong>${money(item.price * item.quantity)}</strong></article>`).join("") : "<p>ไม่มีสินค้าในตะกร้า</p>";
-    document.getElementById("checkout-subtotal").textContent = money(total);
+    const beforeTax = total / 1.07;
+    document.getElementById("checkout-before-tax").textContent = money(beforeTax);
+    document.getElementById("checkout-vat").textContent = money(total - beforeTax);
     document.getElementById("checkout-total").textContent = money(total);
-    document.getElementById("checkout-submit").disabled = !items.length;
+    const submitButton = document.getElementById("checkout-submit");
+    const consent = document.getElementById("checkout-consent");
+    const syncSubmitState = () => { submitButton.disabled = !items.length || !consent.checked; };
+    consent.addEventListener("change", syncSubmitState);
+    syncSubmitState();
 
     document.getElementById("checkout-form").addEventListener("submit", (event) => {
       event.preventDefault();
@@ -28,4 +34,12 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
   });
+
+  document.querySelectorAll("[data-checkout-next]").forEach((button) => button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.checkoutNext);
+    if (target) {
+      target.open = true;
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }));
 })();

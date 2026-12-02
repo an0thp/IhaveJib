@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="css/account.css">
   <link rel="stylesheet" href="css/cart.css">
   <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/mobile.css">
 </head>
 <body class="sets-page checkout-page">
   <div class="sets-topbar"><div class="sets-topbar-inner"><div class="sets-topbar-left"><span>02-017-4444 (24 ชม.)</span><a href="contact.html">ติดต่อ JIB Online</a><span>บริษัท เจ.ไอ.บี. คอมพิวเตอร์ กรุ๊ป จำกัด (สำนักงานใหญ่)</span></div><a class="sets-nearby-store" href="contact.html">ค้นหาร้านค้าใกล้คุณ ›</a></div></div>
@@ -30,19 +31,46 @@
   <nav class="sets-nav"><div class="sets-nav-inner"><div class="sets-category-holder"><a class="sets-category-toggle" href="index.html"><img src="assets/images/icons/categories.svg" alt=""><span>หมวดหมู่สินค้า</span><span>›</span></a></div><div class="sets-nav-links"><a href="index.html">หน้าแรก</a><a href="computer-sets.html">คอมพิวเตอร์เซต</a><a href="diy.html">จัดสเปกคอม</a><a href="blog.html">บทความ</a><a href="contact.html">ติดต่อเรา</a><a href="about.html">เกี่ยวกับเรา</a></div></div></nav>
 
   <main class="checkout-main">
+    <nav class="cart-checkout-steps checkout-steps" aria-label="ขั้นตอนการสั่งซื้อ"><a href="cart.html">1. ตะกร้าสินค้า</a><span class="is-active">2. รายละเอียด</span><a href="#payment">3. ชำระเงิน</a></nav>
     <div class="checkout-heading"><span>CHECKOUT</span><h1>ดำเนินการสั่งซื้อ</h1><p>กรอกข้อมูลจัดส่งและตรวจสอบรายการสินค้า</p></div>
     <div id="checkout-content" class="checkout-layout">
-      <form id="checkout-form" class="checkout-form">
-        <h2>ข้อมูลผู้รับสินค้า</h2>
-        <div class="checkout-fields"><label><span>ชื่อ–นามสกุล</span><input name="name" autocomplete="name" required></label><label><span>เบอร์โทรศัพท์</span><input name="phone" type="tel" autocomplete="tel" required></label></div>
-        <label><span>อีเมล</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>ที่อยู่สำหรับจัดส่ง</span><textarea name="address" rows="4" autocomplete="street-address" required></textarea></label>
-        <div class="checkout-fields"><label><span>จังหวัด</span><input name="province" required></label><label><span>รหัสไปรษณีย์</span><input name="postcode" inputmode="numeric" pattern="[0-9]{5}" required></label></div>
-        <h2>วิธีชำระเงิน</h2>
-        <label class="checkout-payment"><input name="payment" type="radio" value="transfer" checked><span><strong>โอนเงิน / QR Payment</strong><small>ระบบสาธิตจะยืนยันคำสั่งซื้อโดยไม่ตัดเงินจริง</small></span></label>
-        <label class="checkout-payment"><input name="payment" type="radio" value="cod"><span><strong>เก็บเงินปลายทาง</strong><small>ชำระเงินเมื่อได้รับสินค้า</small></span></label>
+      <form id="checkout-form" class="checkout-form checkout-accordion-form">
+        <details id="details" class="checkout-section" open>
+          <summary><strong>01 ข้อมูลติดต่อและใบกำกับภาษี</strong></summary>
+          <div class="checkout-section-body">
+            <h3>ที่อยู่ในการจัดส่งสินค้า</h3>
+            <div class="checkout-fields"><label><span>ชื่อ–นามสกุล</span><input name="name" autocomplete="name" required></label><label><span>เบอร์โทรศัพท์</span><input name="phone" type="tel" autocomplete="tel" required></label></div>
+            <label><span>อีเมล</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span>ที่อยู่สำหรับจัดส่ง</span><textarea name="address" rows="3" autocomplete="street-address" required></textarea></label>
+            <div class="checkout-fields"><label><span>จังหวัด</span><input name="province" required></label><label><span>รหัสไปรษณีย์</span><input name="postcode" inputmode="numeric" pattern="[0-9]{5}" required></label></div>
+            <label class="checkout-tax"><input name="taxInvoice" type="checkbox"><span>ขอใบกำกับภาษี</span></label>
+            <div class="checkout-notice"><strong>ประกาศใหม่</strong><p>อัปเดตใหม่: วิธีแก้ไขที่อยู่จัดส่งและใบกำกับภาษีสำหรับลูกค้าที่กรอกข้อมูลในระบบไม่ครบถ้วน</p></div>
+          </div>
+        </details>
+
+        <details id="delivery" class="checkout-section" open>
+          <summary><strong>02 รูปแบบการจัดส่ง</strong></summary>
+          <div class="checkout-section-body checkout-delivery-options">
+            <label><input type="radio" name="delivery" value="normal" checked><span>จัดส่งปกติ</span></label>
+            <label><input type="radio" name="delivery" value="pickup"><span>รับของที่สาขา</span></label>
+            <button type="button" class="checkout-next" data-checkout-next="payment">ยืนยัน</button>
+          </div>
+        </details>
+
+        <details id="payment" class="checkout-section" open>
+          <summary><strong>03 ช่องทางชำระเงิน</strong></summary>
+          <div class="checkout-section-body checkout-payment-options">
+            <h3>ช่องทางการชำระเงิน</h3>
+            <label class="checkout-payment"><img src="assets/images/icons/payment.svg" alt=""><span><strong>บัตรเครดิต</strong></span><input name="payment" type="radio" value="credit" checked></label>
+            <label class="checkout-payment"><img src="assets/images/logo_c.png" alt=""><span><strong>ทรูวอลเล็ต</strong></span><input name="payment" type="radio" value="wallet"></label>
+            <label class="checkout-payment"><img src="assets/images/icons/payment.svg" alt=""><span><strong>พร้อมเพย์</strong></span><input name="payment" type="radio" value="promptpay"></label>
+            <label class="checkout-payment"><img src="assets/images/icons/payment.svg" alt=""><span><strong>เก็บเงินปลายทาง</strong></span><input name="payment" type="radio" value="cod"></label>
+            <label class="checkout-payment"><img src="assets/images/icons/bag.svg" alt=""><span><strong>Shopee Pay</strong></span><input name="payment" type="radio" value="shopeepay"></label>
+            <label class="checkout-payment"><img src="assets/images/icons/line.svg" alt=""><span><strong>ไลน์ เพย์</strong></span><input name="payment" type="radio" value="linepay"></label>
+          </div>
+        </details>
       </form>
-      <aside class="checkout-summary"><h2>สรุปคำสั่งซื้อ</h2><div id="checkout-items" class="checkout-items"></div><div class="checkout-total-row"><span>ยอดรวมสินค้า</span><strong id="checkout-subtotal">฿0.00</strong></div><div class="checkout-total-row"><span>ค่าจัดส่ง</span><strong>ฟรี</strong></div><div class="checkout-total-row is-total"><span>ยอดชำระ</span><strong id="checkout-total">฿0.00</strong></div><button id="checkout-submit" type="submit" form="checkout-form">ยืนยันคำสั่งซื้อ</button><a href="cart.html">กลับไปแก้ไขตะกร้า</a></aside>
+      <aside class="checkout-summary"><h2><img src="assets/images/icons/bag.svg" alt=""> คำสั่งซื้อของคุณ</h2><div id="checkout-items" class="checkout-items"></div><div class="checkout-total-row"><span>ราคาก่อนภาษี:</span><strong id="checkout-before-tax">฿0.00</strong></div><div class="checkout-total-row"><span>ภาษี VAT 7%:</span><strong id="checkout-vat">฿0.00</strong></div><div class="checkout-total-row"><span>ค่าจัดส่ง:</span><strong>฿0.00</strong></div><div class="checkout-total-row"><span>ส่วนลด:</span><strong>฿0.00</strong></div><div class="checkout-total-row is-total"><span>ยอดรวมสุทธิ:</span><strong id="checkout-total">฿0.00</strong></div><label class="checkout-consent"><input id="checkout-consent" type="checkbox" required form="checkout-form"><span>คุณยอมรับ <a href="about.html">นโยบายส่วนตัว</a> และ <a href="contact.html">ข้อตกลงในการใช้บริการ</a></span></label><button id="checkout-submit" type="submit" form="checkout-form">ชำระเงิน</button><a href="cart.html">กลับไปแก้ไขตะกร้า</a></aside>
     </div>
     <section id="checkout-success" class="checkout-success" hidden><div>✓</div><h2>สั่งซื้อเรียบร้อยแล้ว</h2><p>หมายเลขคำสั่งซื้อ <strong id="checkout-order-number"></strong></p><p>ข้อมูลคำสั่งซื้อถูกบันทึกไว้ในเบราว์เซอร์นี้</p><a href="index.html">กลับสู่หน้าแรก</a></section>
   </main>
