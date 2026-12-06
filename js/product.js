@@ -172,15 +172,6 @@
       window.JIBCart?.addItem(button.dataset.relatedAdd);
     });
 
-    document.getElementById("product-search").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const query = document.getElementById("product-search-input").value.trim().toLocaleLowerCase("th");
-      if (!query) return;
-      const result = products.find((item) => item.title.toLocaleLowerCase("th").includes(query));
-      if (result) window.location.href = result.url;
-      else toast("ไม่พบสินค้าที่ค้นหา");
-    });
-
     const categoryButton = document.getElementById("product-category-toggle");
     const categoryMenu = document.getElementById("product-category-menu");
     categoryButton.addEventListener("click", (event) => {

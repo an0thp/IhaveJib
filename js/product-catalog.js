@@ -37,6 +37,7 @@
       const price = amount(item.price_sale) || original;
       products.set(id, {
         id, code: item.sku || `BUNDLE-${code}`, title: item.name_th, image: item.image800 || item.image, price, original,
+        brand: item.brand, guide: item.size_guide_th,
         available: price > 0 && item.stock !== "0" && item.stock !== 0, url: urlFor(id)
       });
     }

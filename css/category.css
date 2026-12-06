@@ -47,6 +47,7 @@
   color: #657188;
   font-size: 15px;
   line-height: 1.65;
+  overflow-wrap: anywhere;
 }
 
 .category-hero > img {
@@ -249,6 +250,7 @@
   padding: 60px 20px;
   color: #7a8598;
   text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .category-footer {
