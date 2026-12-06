@@ -228,7 +228,7 @@
 
   const isLoggedIn = () => localStorage.getItem(KEYS.loggedIn) === "true"
     || sessionStorage.getItem(KEYS.loggedIn) === "true"
-    || (!localStorage.getItem(KEYS.passwordHash) && Boolean(getAccount("passwordHash"))
+    || (Boolean(localStorage.getItem("signupPasswordHash"))
       && localStorage.getItem("isLoggedIn") === "true");
 
   const openDialog = (dialog) => {
@@ -255,6 +255,7 @@
     }
   };
 
+  const hasOriginalUI = Boolean(document.getElementById("loginPopup"));
   const accountTriggers = [...document.querySelectorAll('[aria-label="Toggle User Dialog"], [aria-label="เข้าสู่ระบบ"]')];
   const trackingTriggers = [...document.querySelectorAll('#checkTrackingNumber, [aria-label="บริการจัดส่ง"]')];
 
@@ -283,7 +284,9 @@
     openDialog(accountDialog);
   };
 
-  accountTriggers.forEach((trigger) => {
+  if (hasOriginalUI) document.getElementById("myAccountBtn").addEventListener("click", openAccount);
+
+  (hasOriginalUI ? [] : accountTriggers).forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -291,7 +294,7 @@
     });
   });
 
-  trackingTriggers.forEach((trigger) => {
+  (hasOriginalUI ? [] : trackingTriggers).forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
@@ -355,14 +358,15 @@
     localStorage.removeItem(KEYS.loggedIn);
     sessionStorage.removeItem(KEYS.loggedIn);
     localStorage.removeItem("isLoggedIn");
-    updateAccountTriggers();
+    if (hasOriginalUI) window.dispatchEvent(new Event("jib-account-changed"));
+    else updateAccountTriggers();
     showAccountView("login");
     setMessage(loginMessage, "ออกจากระบบเรียบร้อยแล้ว", "success");
   });
 
-  updateAccountTriggers();
+  if (!hasOriginalUI) updateAccountTriggers();
   const params = new URLSearchParams(location.search);
-  if (params.get("login") === "1") {
+  if (!hasOriginalUI && params.get("login") === "1") {
     openAccount();
     if (params.get("signup") === "success" && !isLoggedIn()) {
       setMessage(loginMessage, "สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ", "success");

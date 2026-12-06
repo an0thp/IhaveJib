@@ -319,13 +319,13 @@
   text-align: center;
 }
 
-.tracking-steps {
+.tracking-dialog .tracking-steps {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0;
 }
 
-.tracking-step {
+.tracking-dialog .tracking-step {
   position: relative;
   display: grid;
   justify-items: center;
@@ -335,7 +335,7 @@
   text-align: center;
 }
 
-.tracking-step::before {
+.tracking-dialog .tracking-step::before {
   position: absolute;
   top: 14px;
   right: 50%;
@@ -345,7 +345,7 @@
   content: "";
 }
 
-.tracking-step:first-child::before { display: none; }
+.tracking-dialog .tracking-step:first-child::before { display: none; }
 
 .tracking-step-circle {
   position: relative;
@@ -361,9 +361,9 @@
   font-weight: 800;
 }
 
-.tracking-step.is-active { color: #344054; font-weight: 700; }
-.tracking-step.is-active::before { background: #df1625; }
-.tracking-step.is-active .tracking-step-circle { background: #df1625; color: #fff; }
+.tracking-dialog .tracking-step.is-active { color: #344054; font-weight: 700; }
+.tracking-dialog .tracking-step.is-active::before { background: #df1625; }
+.tracking-dialog .tracking-step.is-active .tracking-step-circle { background: #df1625; color: #fff; }
 
 @media (max-width: 560px) {
   .site-dialog-shell { padding: 25px 18px 22px; }
@@ -372,7 +372,7 @@
   .tracking-form { grid-template-columns: 1fr; }
   .tracking-result { padding: 16px 10px; }
   .tracking-result-head { flex-direction: column; }
-  .tracking-step { font-size: 9px; }
+  .tracking-dialog .tracking-step { font-size: 9px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
