@@ -1,5 +1,11 @@
 const diyCategories = window.JIB_DIY_CATEGORIES || [];
-const diyProducts = window.JIB_DIY_PRODUCTS || {};
+const diyProducts = Object.fromEntries(Object.entries(window.JIB_DIY_PRODUCTS || {}).map(([category, items]) => [
+  category,
+  items.map((item) => {
+    const product = window.JIBCatalog.get(item.id);
+    return { ...item, name: product.title, image: product.image, price: product.price, detailUrl: product.url };
+  })
+]));
 const diySelected = {};
 let diyActiveCategory = diyCategories[0]?.id || "cpu";
 
@@ -149,7 +155,7 @@ function renderDiyProducts() {
   diyElements.productGrid.innerHTML = products.map(product => {
     const selected = product.id === selectedId;
     const specs = diyProductSpecs(product);
-    const localProductUrl = `product.html?id=${encodeURIComponent(product.id)}`;
+    const localProductUrl = product.detailUrl;
     return `<article class="diy-product-card${selected ? " is-selected" : ""}">
       <a class="diy-product-image" href="${localProductUrl}"><img loading="lazy" src="${diyEscape(product.image)}" alt="${diyEscape(product.name)}"></a>
       <a class="diy-product-name" href="${localProductUrl}"><h3 title="${diyEscape(product.name)}">${diyEscape(product.name)}</h3></a>

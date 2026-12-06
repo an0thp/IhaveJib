@@ -1,14 +1,9 @@
 (() => {
-  const products = window.JIB_SNAPSHOT?.products || [];
-  const params = new URLSearchParams(window.location.search);
-  const requestedId = params.get("id");
-  const product = products.find((item) => String(item.id) === String(requestedId)) || products[0];
+  const catalog = window.JIBCatalog;
+  const products = catalog.products;
+  const product = catalog.get(new URLSearchParams(location.search).get("id"));
   let quantity = 1;
 
-  const moneyValue = (value) => {
-    const match = String(value || "").match(/[\d,]+(?:\.\d+)?/);
-    return match ? Number(match[0].replaceAll(",", "")) : 0;
-  };
   const money = (value) => new Intl.NumberFormat("th-TH", {
     style: "currency",
     currency: "THB",
@@ -17,18 +12,14 @@
   const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
   })[char]);
-  const priceFor = (item) => moneyValue(item.priceFields?.find((field) => field.class.split(" ").includes("price_total"))?.text)
-    || moneyValue(item.priceFields?.find((field) => field.class === "price")?.text);
-  const originalPriceFor = (item) => moneyValue(item.priceFields?.find((field) => field.class === "price")?.text);
   const categoryFor = (title = "") => title.match(/^([^()]+)\s*\(/)?.[1]?.trim()
     || (/^COMPUTER SET/i.test(title) ? "คอมพิวเตอร์เซต" : title.split(/\s+/).slice(0, 2).join(" "));
   const brandFor = (title = "") => {
     const cleaned = title.replace(/^.*?\([^)]*\)\s*/i, "").replace(/^COMPUTER SET\s+/i, "");
     return cleaned.match(/^[A-Z0-9][A-Z0-9.+-]*/i)?.[0] || "JIB";
   };
-  const localUrl = (item) => `product.html?id=${encodeURIComponent(item.id)}`;
-  const currentPrice = product ? priceFor(product) : 0;
-  const currentOriginal = product ? originalPriceFor(product) : 0;
+  const currentPrice = product?.price ?? 0;
+  const currentOriginal = product?.original ?? 0;
   const currentCategory = product ? categoryFor(product.title) : "สินค้า";
 
   const toast = (message) => {
@@ -41,7 +32,7 @@
 
   const specificationRows = (item) => {
     const rows = [
-      ["รหัสสินค้า", `JIB-${item.id}`],
+      ["รหัสสินค้า", item.code],
       ["แบรนด์", brandFor(item.title)],
       ["หมวดหมู่", categoryFor(item.title)]
     ];
@@ -59,34 +50,34 @@
     }
     const warranty = item.title.match(/\((\d+)Y\)\s*$/i)?.[1];
     if (warranty) rows.push(["การรับประกัน", `${warranty} ปี`]);
-    rows.push(["สถานะสินค้า", "มีสินค้า"]);
+    rows.push(["สถานะสินค้า", item.available ? "มีสินค้า" : "ไม่พร้อมสั่งซื้อ"]);
     return rows;
   };
 
-  const productPayload = (item = product, selectedQuantity = quantity) => ({
-    id: String(item.id),
-    title: item.title,
-    image: item.image,
-    url: localUrl(item),
-    price: priceFor(item),
-    quantity: Number(selectedQuantity || 1)
-  });
-
   const updateQuantity = () => {
     document.getElementById("product-quantity").textContent = String(quantity).padStart(2, "0");
-    document.getElementById("product-decrease").disabled = quantity <= 1;
+    document.getElementById("product-decrease").disabled = !product?.available || quantity <= 1;
   };
 
   const renderProduct = () => {
+    for (const id of ["product-add-cart", "product-buy-now", "product-increase", "product-decrease"]) {
+      document.getElementById(id).disabled = !product?.available;
+    }
     if (!product) {
+      document.title = "ไม่พบข้อมูลสินค้า | JIB";
+      document.getElementById("product-price").textContent = "";
+      document.querySelector(".product-information").hidden = true;
+      document.querySelector(".product-related").hidden = true;
+      document.getElementById("product-wishlist").disabled = true;
       document.getElementById("product-title").textContent = "ไม่พบข้อมูลสินค้า";
       document.getElementById("product-stock").textContent = "ไม่มีสินค้า";
       return;
     }
     document.title = `${product.title} | JIB`;
+    document.getElementById("product-stock").textContent = product.available ? "มีสินค้า" : "ไม่พร้อมสั่งซื้อ";
     document.getElementById("product-title").textContent = product.title;
     document.getElementById("product-brand").textContent = brandFor(product.title);
-    document.getElementById("product-sku").textContent = `JIB-${product.id}`;
+    document.getElementById("product-sku").textContent = product.code;
     document.getElementById("product-price").textContent = currentPrice ? money(currentPrice) : "สอบถามราคา";
     document.getElementById("product-original-price").textContent = currentOriginal > currentPrice ? money(currentOriginal) : "";
     document.getElementById("product-discount").textContent = currentOriginal > currentPrice && currentPrice
@@ -101,7 +92,7 @@
     document.getElementById("product-detail-copy").textContent = `สินค้าจากข้อมูล JIB หมวด ${currentCategory} ตรวจสอบชื่อรุ่น ราคา และรายละเอียดก่อนเพิ่มลงตะกร้าได้จากหน้านี้`;
 
     document.getElementById("product-thumbnails").innerHTML = `<button class="product-thumbnail is-active" type="button" data-image="${escapeHtml(product.image)}" aria-label="รูปสินค้า 1"><img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}"></button>`;
-    const tags = [currentCategory, brandFor(product.title), `JIB-${product.id}`];
+    const tags = [currentCategory, brandFor(product.title), product.code];
     document.getElementById("product-tags").innerHTML = tags.map((tag) => `<span>#${escapeHtml(tag.toUpperCase())}</span>`).join("");
     document.getElementById("product-specs").innerHTML = specificationRows(product).map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join("");
     updateQuantity();
@@ -110,24 +101,24 @@
   const renderRelated = () => {
     if (!product) return;
     const category = categoryFor(product.title);
-    let related = products.filter((item) => item.id !== product.id && categoryFor(item.title) === category && priceFor(item) > 0).slice(0, 4);
-    if (related.length < 4) related = [...related, ...products.filter((item) => item.id !== product.id && priceFor(item) > 0 && !related.includes(item)).slice(0, 4 - related.length)];
+    let related = products.filter((item) => item.id !== product.id && categoryFor(item.title) === category && item.available).slice(0, 4);
+    if (related.length < 4) related = [...related, ...products.filter((item) => item.id !== product.id && item.available && !related.includes(item)).slice(0, 4 - related.length)];
     document.getElementById("product-related-grid").innerHTML = related.map((item) => `<article class="product-related-card">
-      <a href="${localUrl(item)}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"><h3>${escapeHtml(item.title)}</h3></a>
-      <div class="product-related-bottom"><strong>${money(priceFor(item))}</strong><button type="button" data-related-add="${escapeHtml(item.id)}" aria-label="เพิ่ม ${escapeHtml(item.title)} ลงตะกร้า">+</button></div>
+      <a href="${item.url}"><img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}"><h3>${escapeHtml(item.title)}</h3></a>
+      <div class="product-related-bottom"><strong>${money(item.price)}</strong><button type="button" data-related-add="${escapeHtml(item.id)}" aria-label="เพิ่ม ${escapeHtml(item.title)} ลงตะกร้า">+</button></div>
     </article>`).join("");
   };
 
   const addCurrentProduct = (goToCart = false) => {
-    if (!product || !currentPrice) {
-      toast("สินค้านี้ยังไม่มีราคาสำหรับเพิ่มลงตะกร้า");
+    if (!product?.available) {
+      toast("สินค้านี้ไม่พร้อมสั่งซื้อ");
       return;
     }
     if (!window.JIBCart) {
       toast("ระบบตะกร้ายังไม่พร้อม กรุณาลองอีกครั้ง");
       return;
     }
-    window.JIBCart.addItem(productPayload());
+    if (!window.JIBCart.addItem(product.id, quantity)) return;
     if (goToCart) window.setTimeout(() => { window.location.href = "cart.html"; }, 120);
   };
 
@@ -156,6 +147,7 @@
     });
 
     document.getElementById("product-wishlist").addEventListener("click", (event) => {
+      if (!product) return;
       const key = "jibWishlist";
       const saved = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
       if (saved.has(product.id)) saved.delete(product.id); else saved.add(product.id);
@@ -177,15 +169,15 @@
     document.getElementById("product-related-grid").addEventListener("click", (event) => {
       const button = event.target.closest("[data-related-add]");
       if (!button) return;
-      const item = products.find((entry) => String(entry.id) === String(button.dataset.relatedAdd));
-      if (item && window.JIBCart) window.JIBCart.addItem(productPayload(item, 1));
+      window.JIBCart?.addItem(button.dataset.relatedAdd);
     });
 
     document.getElementById("product-search").addEventListener("submit", (event) => {
       event.preventDefault();
       const query = document.getElementById("product-search-input").value.trim().toLocaleLowerCase("th");
+      if (!query) return;
       const result = products.find((item) => item.title.toLocaleLowerCase("th").includes(query));
-      if (result) window.location.href = localUrl(result);
+      if (result) window.location.href = result.url;
       else toast("ไม่พบสินค้าที่ค้นหา");
     });
 

@@ -1,7 +1,3 @@
-const setsMoney = value => {
-  const match = String(value || '').match(/[\d,]+(?:\.\d+)?/);
-  return match ? Number(match[0].replaceAll(',', '')) : null;
-};
 const setsEscape = value => String(value).replace(/[&<>"']/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
@@ -10,8 +6,8 @@ const setsProducts = (window.JIB_SNAPSHOT?.products || [])
   .filter(product => /^COMPUTER SET\b/i.test(product.title))
   .map(product => ({
     ...product,
-    price: setsMoney(product.priceFields.find(field => field.class.split(' ').includes('price_total'))?.text),
-    original: setsMoney(product.priceFields.find(field => field.class === 'price')?.text),
+    price: window.JIBCatalog.get(product.id).price || null,
+    original: window.JIBCatalog.get(product.id).original || null,
     cpu: product.title.match(/\b(?:RYZEN\s+[3579]\s+\d{4}[A-Z0-9]*|(?:CORE\s+)?I[3579]\s*-\s*\d{4,5}[A-Z]*|(?:CORE\s+)?ULTRA\s+[3579]\s+\d{3}[A-Z]*)\b/i)?.[0] || 'ตรวจสอบสเปก',
     gpu: product.title.split(/\s*\/\s*/).find(part => /^(?:ON\s*BOARD|(?:GEFORCE\s+)?RTX|GTX|RX|ARC)/i.test(part)) || 'ตรวจสอบสเปก'
   }));

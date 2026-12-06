@@ -54,7 +54,7 @@
     const link = target && target.closest("a[href]");
     if (!link) return;
     const rawHref = link.getAttribute("href") || "";
-    if (/^(?:\.\/)?product\.html\?id=\d+/i.test(rawHref)) {
+    if (/^(?:\.\/)?product\.html\?id=(?:bundle-)?\d+(?:[&#]|$)/i.test(rawHref)) {
       event.preventDefault();
       event.stopImmediatePropagation();
       window.location.href = rawHref;

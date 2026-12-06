@@ -72,7 +72,7 @@
     box.innerHTML = value;
     return box.textContent.replace(/\s+/g, " ").trim();
   };
-  const money = (value) => new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB", maximumFractionDigits: 0 }).format(Number(value || 0));
+  const money = (value) => new Intl.NumberFormat("th-TH", { style: "currency", currency: "THB", minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(value);
   const escapeHtml = (value = "") => value.replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
 
   let products = unique(sourceMap[categoryKey]?.length ? sourceMap[categoryKey] : allProducts);
@@ -95,18 +95,17 @@
   document.title = `${title.textContent} | JIB`;
 
   const cardMarkup = (item) => {
-    const name = escapeHtml(item.name_th || "สินค้า JIB");
-    const image = item.image800 || item.image || "assets/images/logo_c.png";
+    const product = window.JIBCatalog.fromBundle(item);
+    const name = escapeHtml(product.title || "สินค้า JIB");
+    const image = escapeHtml(product.image || "assets/images/logo_c.png");
     const details = escapeHtml(stripHtml(item.size_guide_th) || [item.brand, item.sku].filter(Boolean).join(" • "));
-    const sale = Number(item.price_sale || item.price_before || 0);
-    const before = Number(item.price_before || 0);
-    const id = encodeURIComponent(item.product_id || item.sku || "");
+    const { price: sale, original: before, url } = product;
     return `<article class="category-product-card">
-      <a class="category-product-image" href="product.html?id=${id}"><img src="${image}" alt="${name}" loading="lazy">${item.discount ? `<span>${escapeHtml(item.discount)}</span>` : ""}</a>
+      <a class="category-product-image" href="${url}"><img src="${image}" alt="${name}" loading="lazy">${item.discount ? `<span>${escapeHtml(item.discount)}</span>` : ""}</a>
       <div class="category-product-copy">
-        <a class="category-product-name" href="product.html?id=${id}">${name}</a>
+        <a class="category-product-name" href="${url}">${name}</a>
         <p>${details}</p>
-        <div class="category-product-price"><strong>${money(sale)}</strong>${before > sale ? `<del>${money(before)}</del>` : ""}</div>
+        <div class="category-product-price"><strong>${sale ? money(sale) : "สอบถามราคา"}</strong>${before > sale ? `<del>${money(before)}</del>` : ""}</div>
       </div>
     </article>`;
   };
@@ -115,9 +114,9 @@
     const query = search.value.trim().toLowerCase();
     let list = products.filter((item) => !query || `${item.name_th || ""} ${item.brand || ""} ${stripHtml(item.size_guide_th)}`.toLowerCase().includes(query));
     list = [...list].sort((a, b) => {
-      if (sort.value === "price-asc") return Number(a.price_sale || 0) - Number(b.price_sale || 0);
       if (sort.value === "name") return (a.name_th || "").localeCompare(b.name_th || "", "th");
-      return Number(b.price_sale || 0) - Number(a.price_sale || 0);
+      const difference = window.JIBCatalog.fromBundle(a).price - window.JIBCatalog.fromBundle(b).price;
+      return sort.value === "price-asc" ? difference : -difference;
     });
     count.textContent = `จำนวน ${list.length} รายการ`;
     grid.innerHTML = list.map(cardMarkup).join("");

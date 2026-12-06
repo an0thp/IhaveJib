@@ -30,18 +30,17 @@ function renderCpuCardSpecs([counts, frequency]) {
 function applyJibContent() {
   const data = window.JIB_SNAPSHOT;
   if (!data?.products?.length) return;
-  const money = (value) => {
-    const match = String(value || '').match(/[\d,]+(?:\.\d+)?/);
-    return match ? Number(match[0].replaceAll(',', '')) : null;
-  };
-  const products = data.products.map(p => ({
-    id: p.id, name_th: p.title, image: p.image, url: p.url,
-    price_sale: money(p.priceFields.find(f => f.class.split(' ').includes('price_total'))?.text),
-    price_before: money(p.priceFields.find(f => f.class === 'price')?.text),
-    size_guide_th: '', property: [], discount: '', pcSpecs: getPcSetSpecs(p.title),
-    notebookSpecs: window.JIB_NOTEBOOK_SPECS?.[p.id] || '',
-    cpuSpecs: getCpuCardSpecs(p)
-  }));
+  const catalog = window.JIBCatalog;
+  const products = data.products.map(p => {
+    const product = catalog.get(p.id);
+    return {
+      id: p.id, name_th: product.title, image: product.image, url: p.url,
+      price_sale: product.price || null, price_before: product.original || null,
+      size_guide_th: '', property: [], discount: '', pcSpecs: getPcSetSpecs(p.title),
+      notebookSpecs: window.JIB_NOTEBOOK_SPECS?.[p.id] || '',
+      cpuSpecs: getCpuCardSpecs(p)
+    };
+  });
   // Keep each category in a predictable order: available prices first, then price.
   products.sort((a,b)=>(a.price_sale == null)-(b.price_sale == null)
     || (a.price_sale ?? Infinity)-(b.price_sale ?? Infinity)
@@ -93,11 +92,35 @@ function applyJibContent() {
   });
   window.IHAVECPU_BUNDLE.listStore = data.branches.map(b => ({stockists_name_th:b.title, stockists_desc_th:''}));
   counters.clear();
+  // The original cards identify these models, but their titles differ from the JIB snapshot.
+  const verifiedCardModels = new Map([
+    ["products194372_150.jpg", { id: "88495", model: "M-N507N/D712G-M3634" }],
+    ["products194314_150.jpg", { id: "87781", model: "LOQ 32Q-10" }]
+  ]);
+  const comparableTitle = (title) => title.replace(/^\[BY ORDER\]\s*/i, "").replace(/\s+/g, " ").trim().toLowerCase();
   document.querySelectorAll('.sc-9450aca3-0').forEach(card => {
-    if (card.closest('.by-order-carousel')) return;
-    const isNewArrivals = card.closest('#new-arrivals-carousel') || card.closest('.wAZkf');
-    if (isNewArrivals) return;
-    const heading=card.querySelector('h3'); if (!heading) return;
+    const heading = card.querySelector('h3');
+    if (!heading) return;
+    if (card.closest('.by-order-carousel, #new-arrivals-carousel, .wAZkf')) {
+      const title = comparableTitle(heading.textContent);
+      const matches = catalog.products.filter((product) => comparableTitle(product.title) === title);
+      const image = card.querySelector('img');
+      const verified = verifiedCardModels.get(image?.getAttribute('src')?.split('/').pop());
+      const catalogProduct = verified && catalog.get(verified.id);
+      const confirmedProduct = catalogProduct && title.includes(verified.model.toLowerCase())
+        && comparableTitle(catalogProduct.title).includes(verified.model.toLowerCase());
+      const product = confirmedProduct ? catalogProduct : (matches.length === 1 ? matches[0] : null);
+      if (confirmedProduct) {
+        heading.textContent = heading.title = product.title;
+        image.src = product.image;
+        image.alt = product.title;
+        image.removeAttribute('srcset');
+      }
+      card.querySelectorAll('a').forEach((link) => { link.href = product?.url || "product.html"; });
+      const price = card.querySelector('.dXeyHt span');
+      if (price) price.textContent = product ? (product.price ? formatBaht(product.price) : "สอบถามราคา") : "ไม่พบข้อมูลสินค้า";
+      return;
+    }
     const p=pick(heading.textContent); heading.textContent=p.name_th;
     const img=card.querySelector('img'); if(img){img.src=p.image;img.alt=p.name_th;img.removeAttribute('srcset');}
     card.querySelectorAll('a').forEach(a => {a.href=p.url;});
@@ -106,18 +129,13 @@ function applyJibContent() {
 
     const isSpecialDeals = card.closest('#special-deals-carousel') || card.closest('.bDTyuX');
     if (isSpecialDeals) {
-      // สุ่มส่วนลด 20% - 40% ตามที่ผู้ใช้สั่ง (ซ้ำกันได้)
-      const discountPct = Math.floor(Math.random() * (40 - 20 + 1)) + 20;
-      const saleVal = p.price_sale && p.price_sale > 0 ? p.price_sale : 1850;
-      const origVal = Math.round((saleVal / (1 - discountPct / 100)) / 10) * 10;
-      
-      if (price) price.textContent = formatBaht(saleVal);
+      if (price) price.textContent = p.price_sale ? formatBaht(p.price_sale) : "สอบถามราคา";
       
       const discount = card.querySelector('.sc-950339a4-0, .dxjDKr');
-      if (discount) discount.textContent = '-' + discountPct + '%';
+      if (discount) discount.textContent = p.discount;
       
       const original = card.querySelector('del');
-      if (original) original.textContent = formatBaht(origVal);
+      if (original) original.textContent = p.discount ? formatBaht(p.price_before) : "";
       
       const flashSale = card.querySelector('.flash-sale-container');
       if (flashSale) {

@@ -1,13 +1,6 @@
 (() => {
   const CART_KEY = "jibCartItems";
-  const defaultItem = {
-    id: "61688",
-    title: "KEYBOARD (คีย์บอร์ด) RAZER BLACKWIDOW V4 X (BLACK) (RAZER GREEN SWITCH - EN/TH)",
-    image: "https://www.jib.co.th/img_master/product/medium/2023082916464961688_1.jpg?v=616881759206642",
-    url: "product.html?id=61688",
-    price: 3790,
-    quantity: 1
-  };
+  const catalog = window.JIBCatalog;
 
   const money = (value) => new Intl.NumberFormat("th-TH", {
     style: "currency",
@@ -15,16 +8,30 @@
     minimumFractionDigits: 2
   }).format(value);
 
+  const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[char]);
+
   const readCart = () => {
     try {
       const saved = JSON.parse(localStorage.getItem(CART_KEY));
-      if (Array.isArray(saved)) return saved;
+      if (!Array.isArray(saved)) return [];
+      return saved.flatMap((item) => {
+        const quantity = Number(item?.quantity);
+        if (!item?.id || !Number.isSafeInteger(quantity) || quantity < 1) return [];
+        const product = catalog.get(item.id);
+        return [{
+          ...(product || {
+            id: String(item.id), title: item.title || "สินค้าไม่อยู่ในแค็ตตาล็อก",
+            image: "assets/images/logo_c.png", price: 0, available: false
+          }),
+          quantity
+        }];
+      });
     } catch (error) {
       console.warn("Unable to read cart", error);
+      return [];
     }
-    const initial = [defaultItem];
-    localStorage.setItem(CART_KEY, JSON.stringify(initial));
-    return initial;
   };
 
   let items = readCart();
@@ -54,16 +61,17 @@
   const cartTriggers = [...document.querySelectorAll('[aria-label="Open shopping cart"], [aria-label="ตะกร้าสินค้า"]')];
 
   const totalQuantity = () => items.reduce((sum, item) => sum + item.quantity, 0);
-  const totalPrice = () => items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const localProductUrl = (item) => {
-    const route = window.JIBProductRoute?.toLocalProductUrl?.(item);
-    if (route && route !== "product.html") return route;
-    return `product.html?id=${encodeURIComponent(item.id)}`;
-  };
-
+  const totalPrice = () => items.reduce((sum, item) => sum + (item.available ? item.price * item.quantity : 0), 0);
+  const canCheckout = () => items.length > 0 && items.every((item) => item.available);
   const saveCart = () => {
     localStorage.setItem(CART_KEY, JSON.stringify(items));
-    document.dispatchEvent(new CustomEvent("jibcartchange", { detail: { items: [...items] } }));
+    render();
+    document.dispatchEvent(new Event("jibcartchange"));
+  };
+  const refreshCart = () => {
+    items = readCart();
+    render();
+    document.dispatchEvent(new Event("jibcartchange"));
   };
 
   const updateTriggerBadges = () => {
@@ -81,23 +89,25 @@
     });
   };
 
-  const itemTemplate = (item) => `
-    <article class="site-cart-item" data-cart-id="${item.id}">
+  const itemTemplate = (item) => {
+    const title = escapeHtml(item.title);
+    const image = `<img src="${escapeHtml(item.image)}" alt="${title}">`;
+    return `
+    <article class="site-cart-item" data-cart-id="${escapeHtml(item.id)}">
       <div class="site-cart-quantity" aria-label="จำนวนสินค้า">
-        <button type="button" data-cart-action="increase" aria-label="เพิ่มจำนวน">+</button>
+        <button type="button" data-cart-action="increase" aria-label="เพิ่มจำนวน" ${item.available ? "" : "disabled"}>+</button>
         <strong>${item.quantity}</strong>
         <button type="button" data-cart-action="decrease" aria-label="ลดจำนวน" ${item.quantity <= 1 ? "disabled" : ""}>−</button>
       </div>
-      <a class="site-cart-image" href="${localProductUrl(item)}">
-        <img src="${item.image}" alt="${item.title}">
-      </a>
+      ${item.url ? `<a class="site-cart-image" href="${item.url}">${image}</a>` : `<div class="site-cart-image">${image}</div>`}
       <div class="site-cart-item-info">
-        <a href="${localProductUrl(item)}">${item.title}</a>
-        <small>${money(item.price)} x ${item.quantity}</small>
-        <strong>${money(item.price * item.quantity)}</strong>
+        ${item.url ? `<a href="${item.url}">${title}</a>` : `<strong>${title}</strong>`}
+        <small>${item.available ? `${money(item.price)} x ${item.quantity}` : "ไม่พร้อมสั่งซื้อ กรุณาลบออกจากตะกร้า"}</small>
+        ${item.available ? `<strong>${money(item.price * item.quantity)}</strong>` : ""}
       </div>
       <button class="site-cart-remove" type="button" data-cart-action="remove" aria-label="ลบสินค้า">×</button>
     </article>`;
+  };
 
   const emptyTemplate = () => `
     <div class="site-cart-empty">
@@ -126,11 +136,15 @@
     itemsRoot.innerHTML = items.length ? items.map(itemTemplate).join("") : emptyTemplate();
     countRoot.textContent = String(count);
     totalRoot.textContent = money(totalPrice());
+    document.getElementById("site-cart-checkout").disabled = !canCheckout();
+    const pageCheckout = document.getElementById("cart-page-checkout");
+    if (pageCheckout) pageCheckout.disabled = !canCheckout();
     updateTriggerBadges();
     renderPageCart();
   };
 
   const openCart = () => {
+    refreshCart();
     backdrop.hidden = false;
     drawer.setAttribute("aria-hidden", "false");
     document.body.classList.add("site-cart-open");
@@ -145,13 +159,13 @@
   };
 
   const changeItem = (id, action) => {
+    items = readCart();
     const item = items.find((entry) => String(entry.id) === String(id));
     if (!item) return;
-    if (action === "increase") item.quantity += 1;
+    if (action === "increase" && item.available) item.quantity += 1;
     if (action === "decrease" && item.quantity > 1) item.quantity -= 1;
     if (action === "remove") items = items.filter((entry) => String(entry.id) !== String(id));
     saveCart();
-    render();
   };
 
   const handleCartAction = (event) => {
@@ -176,25 +190,39 @@
     if (event.key === "Escape" && drawer.classList.contains("is-open")) closeCart();
   });
   document.getElementById("site-cart-checkout").addEventListener("click", () => {
-    if (!items.length) return;
+    refreshCart();
+    if (!canCheckout()) return;
     window.location.href = "checkout.html";
   });
   document.getElementById("cart-page-checkout")?.addEventListener("click", () => {
-    if (!items.length) return;
+    refreshCart();
+    if (!canCheckout()) return;
     window.location.href = "checkout.html";
   });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key === CART_KEY || event.key === null) refreshCart();
+  });
+  window.addEventListener("pageshow", refreshCart);
 
   window.JIBCart = {
     open: openCart,
     close: closeCart,
-    getItems: () => [...items],
-    addItem: (product) => {
-      const existing = items.find((item) => String(item.id) === String(product.id));
-      if (existing) existing.quantity += Number(product.quantity || 1);
-      else items.push({ ...product, url: localProductUrl(product), quantity: Number(product.quantity || 1) });
+    getItems: readCart,
+    clear: () => {
+      items = [];
       saveCart();
-      render();
+    },
+    addItem: (id, quantity = 1) => {
+      const product = catalog.get(id);
+      if (!product?.available || !Number.isSafeInteger(quantity) || quantity < 1) return false;
+      items = readCart();
+      const existing = items.find((item) => item.id === product.id);
+      if (existing) existing.quantity += quantity;
+      else items.push({ ...product, quantity });
+      saveCart();
       openCart();
+      return true;
     }
   };
 

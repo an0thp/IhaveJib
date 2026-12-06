@@ -688,7 +688,7 @@ function buildStandardCardHtml(item, showSpecsTable = false) {
             <div display="flex" cursor="unset" class="sc-671425b7-0 kIGLwb">
               <h3 font-size="14px" font-weight="700" color="#1a202c" class="sc-96a18268-0 ErNXg" style="line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4;">${item.name_th || ""}</h3>
               <div cursor="unset" class="sc-671425b7-0 sc-63978ac8-0 dXeyHt bXKJgC">
-                <span font-size="18px" font-weight="800" color="#d62127" class="sc-96a18268-0 jdVZbW">${formatBaht(priceSale)}</span>
+                <span font-size="18px" font-weight="800" color="#d62127" class="sc-96a18268-0 jdVZbW">${priceSale ? formatBaht(priceSale) : "สอบถามราคา"}</span>
                 ${hasDiscount ? `<span font-size="0.75rem" color="secondary.main" font-weight="100" class="sc-96a18268-0 iwLQlM"><del>${formatBaht(priceBefore)}</del></span>` : ""}
               </div>
             </div>
@@ -971,7 +971,7 @@ function initAccessoriesSectionTabs() {
                       <div display="flex" cursor="unset" class="sc-671425b7-0 hNsEGU">
                         <h3 font-size="13px" font-weight="700" color="#1a202c" class="sc-96a18268-0 tluWT" style="line-height: 1.3; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3;">${item.name_th || ""}</h3>
                         <div cursor="unset" class="sc-671425b7-0 sc-63978ac8-0 dXeyHt bXKJgC">
-                          <span font-size="16px" font-weight="800" color="#d62127" class="sc-96a18268-0 fKUeoc">${formatBaht(item.price_sale)}</span>
+                          <span font-size="16px" font-weight="800" color="#d62127" class="sc-96a18268-0 fKUeoc">${item.price_sale ? formatBaht(item.price_sale) : "สอบถามราคา"}</span>
                         </div>
                       </div>
                     </div>
@@ -1010,7 +1010,7 @@ function initWishlistAndSearch() {
     const moved = Math.hypot(e.clientX - start.x, e.clientY - start.y);
     if (moved > 7) return;
     const href = (start.link.getAttribute("href") || "").trim();
-    if (!/^(?:\.\/)?product\.html\?id=\d+/i.test(href)) return;
+    if (!/^(?:\.\/)?product\.html\?id=(?:bundle-)?\d+(?:[&#]|$)/i.test(href)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
     window.location.assign(href);
@@ -1052,7 +1052,7 @@ function initWishlistAndSearch() {
     const link = target && target.closest("a");
     if (!link) return;
     const href = (link.getAttribute("href") || "").trim();
-    if (/^(?:\.\/)?product\.html\?id=\d+/i.test(href)) {
+    if (/^(?:\.\/)?product\.html\?id=(?:bundle-)?\d+(?:[&#]|$)/i.test(href)) {
       e.preventDefault();
       e.stopImmediatePropagation();
       window.location.assign(href);
