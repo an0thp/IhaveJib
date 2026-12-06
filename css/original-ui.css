@@ -1,0 +1,583 @@
+/* ================= TRACKING PAGE ================= */
+
+#trackingPage {
+    width: 100%;
+    padding: 40px 2.7%;
+    background-color: #f7faff;
+}
+
+#trackingPage .tracking-container {
+    position: relative;
+    width: 100%;
+    min-height: 515px;
+    padding: 88px 25px 70px;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #d9292c,
+        #ad0006 90%
+    );
+
+    color: #ffffff;
+    text-align: center;
+}
+
+#trackingPage h1 {
+    margin: 0 0 27px;
+    font-size: 46px;
+    font-weight: 700;
+}
+
+#trackingPage .tracking-container > p {
+    margin: 0 0 35px;
+    font-size: 20px;
+}
+
+#trackingForm {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 625px;
+    height: 56px;
+    margin: 0 auto 25px;
+
+    background-color: #ffffff;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#trackingInput {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 20px;
+
+    border: none;
+    outline: none;
+    font-size: 17px;
+}
+
+#trackingForm button {
+    height: 100%;
+    padding: 0 28px;
+
+    border: none;
+    background-color: #ffbfc0;
+    color: #c92e40;
+
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#trackingForm button:hover {
+    background-color: #ffd3d4;
+}
+
+#trackingNotice {
+    min-height: 25px;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+
+    #trackingPage {
+        padding: 20px 12px;
+    }
+
+    #trackingPage .tracking-container {
+        min-height: 420px;
+        padding: 70px 18px;
+    }
+
+    #trackingPage h1 {
+        font-size: 27px;
+    }
+
+    #trackingPage .tracking-container > p {
+        font-size: 15px;
+    }
+
+    #trackingForm button {
+        padding: 0 17px;
+    }
+}
+
+/* ================= BACK TO HOME ================= */
+
+#backToHome {
+    display: block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#backToHome:hover {
+    background-color: #eeeeee;
+}
+
+/* ===== ผลการค้นหาพัสดุ ===== */
+
+#trackingResult {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-top: 25px;
+    color: #333333;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#trackingResult h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #d71920;
+}
+
+#trackingResult p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+#resultTrackingNumber {
+    font-weight: 600;
+    color: #222222;
+    overflow-wrap: anywhere;
+}
+
+#resultStatus {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* ===== ลำดับสถานะการจัดส่ง ===== */
+
+.tracking-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 35px;
+    position: relative;
+    gap: 10px;
+}
+
+.tracking-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 3px;
+    background-color: #dddddd;
+}
+
+.tracking-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #dddddd;
+    color: #777777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tracking-step.active .step-circle {
+    background-color: #d71920;
+    color: #ffffff;
+}
+
+.tracking-step p {
+    font-size: 14px;
+    color: #555555;
+    margin: 0;
+}
+
+.tracking-step.active p {
+    color: #d71920;
+    font-weight: bold;
+}
+
+/* ===== หน้าสมัครสมาชิก ===== */
+
+#signupPage {
+    background: #f4f8fc;
+    padding: 25px 0 50px;
+    min-height: 530px;
+}
+
+.signup-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.signup-form-box {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+.signup-form-box h2 {
+    color: #e60012;
+    text-align: center;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+#signupForm label {
+    display: block;
+    font-size: 13px;
+    margin: 15px 0 5px;
+    color: #333;
+}
+
+#signupForm input {
+    width: 100%;
+    height: 38px;
+    border: 1px solid #dce2e8;
+    border-radius: 4px;
+    padding: 0 10px;
+    background: white;
+    color: #333;
+    font-size: 13px;
+}
+
+.signup-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.signup-btn {
+    width: 100%;
+    height: 40px;
+    background: #e60012;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin-top: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.signup-btn:hover {
+    background: #c90010;
+}
+
+/* ===== ส่วนเข้าสู่ระบบด้านขวา ===== */
+
+.signup-social {
+    background: white;
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.signup-social button {
+    width: 100%;
+    height: 38px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.facebook-btn {
+    background: #3b5998;
+}
+
+.google-btn {
+    background: #4285f4;
+}
+
+.signup-social p {
+    font-size: 13px;
+    margin-top: 12px;
+    color: #888;
+}
+
+.signup-social a {
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    .signup-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .signup-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== LOGIN POPUP ===== */
+
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-box {
+    width: 340px;
+    max-width: 90%;
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 55px 40px 0;
+    position: relative;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-close {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    color: #333;
+    cursor: pointer;
+}
+
+.login-box h2 {
+    font-size: 18px;
+    color: #222;
+    margin-bottom: 25px;
+}
+
+#loginForm > input {
+    width: 100%;
+    height: 34px;
+    padding: 0 12px;
+    margin-bottom: 10px;
+    border: 1px solid #e1e5eb;
+    border-radius: 5px;
+    background: white;
+    color: #333;
+}
+
+.login-remember {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #888;
+    margin: 5px 0 20px;
+    text-align: left;
+}
+
+.login-submit {
+    width: 100%;
+    height: 36px;
+    background: #e60012;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.login-divider {
+    font-size: 12px;
+    color: #999;
+    margin: 20px 0;
+}
+
+.login-facebook,
+.login-google {
+    width: 100%;
+    height: 35px;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+.login-facebook {
+    background: #3b5998;
+}
+
+.login-google {
+    background: #4285f4;
+}
+
+.login-register {
+    font-size: 12px;
+    color: #999;
+    margin: 10px 0 20px;
+}
+
+.login-register a {
+    color: #333;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.login-forgot {
+    background: #f5f6fa;
+    margin: 0 -40px;
+    padding: 18px;
+    border-radius: 0 0 6px 6px;
+}
+
+.login-forgot a {
+    font-size: 12px;
+    color: #333;
+    text-decoration: underline;
+}
+/* กล่องเมนูบัญชีผู้ใช้ */
+#userDropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 220px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 8px;
+    z-index: 9999;
+}
+
+.site-mobile-bottom-nav #userDropdown {
+    top: auto;
+    bottom: 100%;
+}
+
+/* ปุ่มภายในเมนู */
+#userDropdown button {
+    display: block;
+    width: 100%;
+    padding: 13px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    text-align: left;
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 14px;
+    color: #333333;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+/* เมื่อเอาเมาส์ชี้ */
+#userDropdown button:hover {
+    background: #f2f5ff;
+    color: #2457d6;
+}
+
+/* ปุ่มออกจากระบบ */
+#logoutBtn {
+    border-top: 1px solid #eeeeee !important;
+    border-radius: 0 !important;
+    margin-top: 5px;
+    color: #e53935 !important;
+}
+#userInitials {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #253b91;
+    color: white;
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+}
+/* ปรับปุ่มบัญชีให้เป็นวงกลม */
+#userAccountButton {
+    width: 52px !important;
+    height: 52px !important;
+    min-width: 52px !important;
+    min-height: 52px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0;
+}
+
+#userAccountButton {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+    border-radius: 50% !important;
+    background: #f3f5f9 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* ตัวอักษรชื่อย่อในปุ่มบัญชี */
+#userInitials {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    border-radius: 50%;
+    background: transparent;
+    color: #253b91;
+
+    align-items: center;
+    justify-content: center;
+
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
