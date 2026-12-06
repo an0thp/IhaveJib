@@ -166,7 +166,21 @@
   text-align: center;
 }
 
-.account-switch button {
+.account-password-toggle {
+  justify-self: end;
+  background: none;
+  border: 0;
+  color: #b31821;
+  cursor: pointer;
+  font: inherit;
+}
+
+.site-mobile-tracking img {
+  display: block;
+  filter: brightness(0) invert(1);
+}
+
+.account-switch a {
   border: 0;
   padding: 0;
   background: transparent;

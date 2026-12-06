@@ -1,0 +1,235 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #f7faff; }
+#backToHome { width: fit-content; text-decoration: none; }
+#trackingInput:focus-visible { outline: 2px solid #ad0006; outline-offset: -2px; }
+
+#trackingPage {
+    width: 100%;
+    padding: 40px 2.7%;
+    background-color: #f7faff;
+}
+
+#trackingPage .tracking-container {
+    position: relative;
+    width: 100%;
+    min-height: 515px;
+    padding: 88px 25px 70px;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        110deg,
+        #d9292c,
+        #ad0006 90%
+    );
+
+    color: #ffffff;
+    text-align: center;
+}
+
+#trackingPage h1 {
+    margin: 0 0 27px;
+    font-size: 46px;
+    font-weight: 700;
+}
+
+#trackingPage .tracking-container > p {
+    margin: 0 0 35px;
+    font-size: 20px;
+}
+
+#trackingForm {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    max-width: 625px;
+    height: 56px;
+    margin: 0 auto 25px;
+
+    background-color: #ffffff;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+#trackingInput {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 0 20px;
+
+    border: none;
+    outline: none;
+    font-size: 17px;
+}
+
+#trackingForm button {
+    height: 100%;
+    padding: 0 28px;
+
+    border: none;
+    background-color: #ffbfc0;
+    color: #c92e40;
+
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#trackingForm button:hover {
+    background-color: #ffd3d4;
+}
+
+#trackingNotice {
+    min-height: 25px;
+    font-size: 15px;
+}
+
+@media (max-width: 600px) {
+
+    #trackingPage {
+        padding: 20px 12px;
+    }
+
+    #trackingPage .tracking-container {
+        min-height: 420px;
+        padding: 70px 18px;
+    }
+
+    #trackingPage h1 {
+        font-size: 27px;
+    }
+
+    #trackingPage .tracking-container > p {
+        font-size: 15px;
+    }
+
+    #trackingForm button {
+        padding: 0 17px;
+    }
+}
+
+/* ================= BACK TO HOME ================= */
+
+#backToHome {
+    display: block;
+    margin-bottom: 20px;
+    padding: 10px 20px;
+
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+#backToHome:hover {
+    background-color: #eeeeee;
+}
+
+/* ===== ผลการค้นหาพัสดุ ===== */
+
+#trackingResult {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-top: 25px;
+    color: #333333;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+#trackingResult h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #d71920;
+}
+
+#trackingResult p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+#resultTrackingNumber {
+    font-weight: 600;
+    color: #222222;
+    overflow-wrap: anywhere;
+}
+
+#resultStatus {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+/* ===== ลำดับสถานะการจัดส่ง ===== */
+
+.tracking-steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 35px;
+    position: relative;
+    gap: 10px;
+}
+
+.tracking-steps::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 3px;
+    background-color: #dddddd;
+}
+
+.tracking-step {
+    flex: 1;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #dddddd;
+    color: #777777;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.tracking-step.active .step-circle {
+    background-color: #d71920;
+    color: #ffffff;
+}
+
+.tracking-step p {
+    font-size: 14px;
+    color: #555555;
+    margin: 0;
+}
+
+.tracking-step.active p {
+    color: #d71920;
+    font-weight: bold;
+}
+
+@media (max-width: 420px) {
+    #trackingResult { padding: 16px; }
+    .tracking-steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tracking-steps::before { display: none; }
+}
