@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เช็คสถานะการจัดส่ง | JIB</title>
+    <link rel="stylesheet" href="css/tracking.css">
+    <script src="js/tracking.js" defer></script>
+</head>
+<body>
+<main id="trackingPage">
+
+<a id="backToHome" href="index.html">← กลับหน้าแรก</a>
+
+
+    <div class="tracking-container">
+
+        <h1>เช็คสถานะการจัดส่ง</h1>
+
+        <p>
+            กรอกหมายเลขพัสดุ | หมายเลขคำสั่งซื้อ |
+            เบอร์โทรศัพท์เพื่อดูสถานะการจัดส่งของคุณ
+        </p>
+
+        <form id="trackingForm">
+
+            <input
+                type="text"
+                id="trackingInput" aria-label="หมายเลขพัสดุ"
+                placeholder="กรอกหมายเลขพัสดุ"
+                required
+            >
+
+           <button type="submit" class="tracking-btn">
+             ค้นหา
+            </button>
+
+        </form>
+
+        <p id="trackingNotice" role="status"></p>
+
+<!-- ================= ผลการค้นหาพัสดุ ================= -->
+
+<div id="trackingResult" hidden>
+
+    <h2>รายละเอียดการจัดส่ง</h2>
+
+    <p>
+        หมายเลขพัสดุ:
+        <span id="resultTrackingNumber"></span>
+    </p>
+
+    <p>
+        สถานะ:
+        <span id="resultStatus">กำลังเตรียมจัดส่ง (ข้อมูลตัวอย่าง)</span>
+    </p>
+
+<!-- ลำดับสถานะการจัดส่ง -->
+<div class="tracking-steps">
+
+    <div class="tracking-step active">
+        <div class="step-circle">1</div>
+        <p>เตรียมสินค้า</p>
+    </div>
+
+    <div class="tracking-step">
+        <div class="step-circle">2</div>
+        <p>ส่งออกจากคลัง</p>
+    </div>
+
+    <div class="tracking-step">
+        <div class="step-circle">3</div>
+        <p>อยู่ระหว่างขนส่ง</p>
+    </div>
+
+    <div class="tracking-step">
+        <div class="step-circle">4</div>
+        <p>จัดส่งสำเร็จ</p>
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ================= จบผลการค้นหาพัสดุ ================= -->
+
+
+        <p>เฉพาะออเดอร์ที่สั่งสินค้ากับ JIB</p>
+
+    </div>
+
+</main>
+</body>
+</html>

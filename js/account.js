@@ -19,31 +19,12 @@
           <form id="site-login-form" class="account-form">
             <label class="account-field"><span>อีเมล</span><input id="site-login-email" type="email" autocomplete="email" required></label>
             <label class="account-field"><span>รหัสผ่าน</span><input id="site-login-password" type="password" autocomplete="current-password" required></label>
+            <button type="button" class="account-password-toggle" aria-controls="site-login-password" aria-pressed="false">แสดงรหัสผ่าน</button>
             <label class="account-remember"><input id="site-login-remember" type="checkbox" checked> จดจำการเข้าสู่ระบบ</label>
             <button class="account-primary" type="submit">เข้าสู่ระบบ</button>
           </form>
-          <p class="account-switch">ยังไม่มีบัญชี? <button type="button" data-account-switch="signup">สมัครสมาชิก</button></p>
+          <p class="account-switch">ยังไม่มีบัญชี? <a href="signup.html">สมัครสมาชิก</a></p>
           <p id="site-login-message" class="account-message" role="status"></p>
-        </section>
-
-        <section class="account-view" data-account-view="signup" hidden>
-          <h2>สมัครสมาชิก</h2>
-          <p class="site-dialog-lead">สร้างบัญชีตัวอย่างสำหรับใช้งานบนอุปกรณ์นี้</p>
-          <form id="site-signup-form" class="account-form">
-            <div class="account-form-row">
-              <label class="account-field"><span>ชื่อที่แสดง</span><input id="site-signup-name" type="text" autocomplete="name" minlength="2" required></label>
-              <label class="account-field"><span>เบอร์โทรศัพท์</span><input id="site-signup-phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-            </div>
-            <label class="account-field"><span>อีเมล</span><input id="site-signup-email" type="email" autocomplete="email" required></label>
-            <div class="account-form-row">
-              <label class="account-field"><span>รหัสผ่าน</span><input id="site-signup-password" type="password" autocomplete="new-password" minlength="6" required></label>
-              <label class="account-field"><span>ยืนยันรหัสผ่าน</span><input id="site-signup-confirm" type="password" autocomplete="new-password" minlength="6" required></label>
-            </div>
-            <button class="account-primary" type="submit">สมัครสมาชิก</button>
-          </form>
-          <p class="account-switch">เป็นสมาชิกแล้ว? <button type="button" data-account-switch="login">เข้าสู่ระบบ</button></p>
-          <p id="site-signup-message" class="account-message" role="status"></p>
-          <p class="account-demo-note">บัญชีนี้เป็นระบบสาธิตและเก็บข้อมูลเฉพาะในเบราว์เซอร์ของคุณ ไม่ได้ส่งข้อมูลไปยังระบบสมาชิก JIB Online</p>
         </section>
 
         <section class="account-view" data-account-view="account" hidden>
@@ -57,33 +38,6 @@
           <button id="site-logout-button" class="account-secondary" type="button">ออกจากระบบ</button>
           <p id="site-account-message" class="account-message" role="status"></p>
         </section>
-      </div>
-    </dialog>
-
-    <dialog id="site-tracking-dialog" class="site-dialog tracking-dialog" aria-labelledby="tracking-dialog-title">
-      <div class="site-dialog-shell">
-        <button type="button" class="site-dialog-close" data-dialog-close aria-label="ปิด">×</button>
-        <img class="site-dialog-brand" src="assets/images/logo_c.png" alt="JIB">
-        <h2 id="tracking-dialog-title">เช็กสถานะการจัดส่ง</h2>
-        <p class="site-dialog-lead">กรอกหมายเลขพัสดุหรือหมายเลขคำสั่งซื้อ เพื่อตรวจสอบสถานะตัวอย่าง</p>
-        <form id="site-tracking-form" class="tracking-form">
-          <input id="site-tracking-input" type="text" placeholder="เช่น JIB111, JIB222, JIB333 หรือ JIB444" autocomplete="off" required>
-          <button class="tracking-search-button" type="submit">ค้นหา</button>
-        </form>
-        <p id="site-tracking-message" class="account-message" role="status"></p>
-        <section id="site-tracking-result" class="tracking-result" hidden>
-          <div class="tracking-result-head">
-            <div><span>หมายเลขพัสดุ</span><strong id="site-tracking-number">-</strong></div>
-            <div id="site-tracking-status" class="tracking-status-badge">เตรียมสินค้า</div>
-          </div>
-          <div class="tracking-steps" aria-label="ลำดับสถานะการจัดส่ง">
-            <div class="tracking-step"><span class="tracking-step-circle">1</span><span>เตรียมสินค้า</span></div>
-            <div class="tracking-step"><span class="tracking-step-circle">2</span><span>ส่งออกจากคลัง</span></div>
-            <div class="tracking-step"><span class="tracking-step-circle">3</span><span>อยู่ระหว่างขนส่ง</span></div>
-            <div class="tracking-step"><span class="tracking-step-circle">4</span><span>จัดส่งสำเร็จ</span></div>
-          </div>
-        </section>
-        <p class="account-demo-note">สถานะนี้เป็นข้อมูลตัวอย่าง สำหรับคำสั่งซื้อจริงกรุณาตรวจสอบผ่าน JIB Online หรือโทร 02-017-4444</p>
       </div>
     </dialog>`;
 
@@ -101,6 +55,7 @@
           <span>ค้นหาร้านค้าใกล้คุณ</span>
           <svg class="site-mobile-nearby-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
+        <a class="site-mobile-tracking" href="tracking.html" aria-label="เช็คสถานะการจัดส่ง"><img src="assets/images/icons/truck.svg" width="24" height="24" alt=""></a>
       </div>
       <form id="site-mobile-search" class="site-mobile-search" role="search">
         <button type="submit" aria-label="ค้นหา"><img src="assets/images/icons/search.svg" alt=""></button>
@@ -256,10 +211,8 @@
   });
 
   const accountDialog = document.getElementById("site-account-dialog");
-  const trackingDialog = document.getElementById("site-tracking-dialog");
   const accountViews = [...accountDialog.querySelectorAll("[data-account-view]")];
   const loginMessage = document.getElementById("site-login-message");
-  const signupMessage = document.getElementById("site-signup-message");
   const accountMessage = document.getElementById("site-account-message");
 
   const setMessage = (element, text = "", type = "") => {
@@ -267,8 +220,16 @@
     element.className = `account-message${type ? ` is-${type}` : ""}`;
   };
 
+  const getAccount = (key) => {
+    const legacyKeys = { name: "signupName", email: "signupEmail", passwordHash: "signupPasswordHash" };
+    return localStorage.getItem(localStorage.getItem(KEYS.passwordHash) || !legacyKeys[key]
+      ? KEYS[key] : legacyKeys[key]);
+  };
+
   const isLoggedIn = () => localStorage.getItem(KEYS.loggedIn) === "true"
-    || sessionStorage.getItem(KEYS.loggedIn) === "true";
+    || sessionStorage.getItem(KEYS.loggedIn) === "true"
+    || (!localStorage.getItem(KEYS.passwordHash) && Boolean(getAccount("passwordHash"))
+      && localStorage.getItem("isLoggedIn") === "true");
 
   const openDialog = (dialog) => {
     if (typeof dialog.showModal === "function") {
@@ -286,11 +247,10 @@
   const showAccountView = (name) => {
     accountViews.forEach((view) => { view.hidden = view.dataset.accountView !== name; });
     setMessage(loginMessage);
-    setMessage(signupMessage);
     setMessage(accountMessage);
     if (name === "account") {
-      document.getElementById("site-account-name").textContent = localStorage.getItem(KEYS.name) || "-";
-      document.getElementById("site-account-email").textContent = localStorage.getItem(KEYS.email) || "-";
+      document.getElementById("site-account-name").textContent = getAccount("name") || "-";
+      document.getElementById("site-account-email").textContent = getAccount("email") || "-";
       document.getElementById("site-account-phone").textContent = localStorage.getItem(KEYS.phone) || "-";
     }
   };
@@ -302,7 +262,7 @@
 
   const updateAccountTriggers = () => {
     const loggedIn = isLoggedIn();
-    const initials = initialsFor(localStorage.getItem(KEYS.name) || "JIB");
+    const initials = initialsFor(getAccount("name") || "JIB");
     accountTriggers.forEach((trigger) => {
       trigger.classList.toggle("account-logged-in", loggedIn);
       trigger.setAttribute("aria-label", loggedIn ? "บัญชีของฉัน" : "เข้าสู่ระบบ");
@@ -316,14 +276,18 @@
     });
   };
 
+  const openAccount = () => {
+    showAccountView(isLoggedIn() ? "account" : "login");
+    const savedEmail = getAccount("email");
+    if (savedEmail) document.getElementById("site-login-email").value = savedEmail;
+    openDialog(accountDialog);
+  };
+
   accountTriggers.forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      showAccountView(isLoggedIn() ? "account" : "login");
-      const savedEmail = localStorage.getItem(KEYS.email);
-      if (savedEmail) document.getElementById("site-login-email").value = savedEmail;
-      openDialog(accountDialog);
+      openAccount();
     });
   });
 
@@ -331,9 +295,7 @@
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       event.stopPropagation();
-      setMessage(document.getElementById("site-tracking-message"));
-      document.getElementById("site-tracking-result").hidden = true;
-      openDialog(trackingDialog);
+      window.location.assign("tracking.html");
     });
   });
 
@@ -341,15 +303,19 @@
     button.addEventListener("click", () => closeDialog(button.closest("dialog")));
   });
 
-  [accountDialog, trackingDialog].forEach((dialog) => {
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) closeDialog(dialog);
-    });
+  accountDialog.addEventListener("click", (event) => {
+    if (event.target === accountDialog) closeDialog(accountDialog);
   });
 
-  accountDialog.querySelectorAll("[data-account-switch]").forEach((button) => {
-    button.addEventListener("click", () => showAccountView(button.dataset.accountSwitch));
-  });
+  const passwordToggle = accountDialog.querySelector(".account-password-toggle");
+  const loginPassword = document.getElementById("site-login-password");
+  const showPassword = (visible) => {
+    loginPassword.type = visible ? "text" : "password";
+    passwordToggle.setAttribute("aria-pressed", String(visible));
+    passwordToggle.textContent = visible ? "ซ่อนรหัสผ่าน" : "แสดงรหัสผ่าน";
+  };
+  passwordToggle.addEventListener("click", () => showPassword(loginPassword.type === "password"));
+  accountDialog.addEventListener("close", () => showPassword(false));
 
   const hashPassword = async (password) => {
     const bytes = new TextEncoder().encode(password);
@@ -357,50 +323,25 @@
     return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
   };
 
-  document.getElementById("site-signup-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const name = document.getElementById("site-signup-name").value.trim();
-    const phone = document.getElementById("site-signup-phone").value.trim();
-    const email = document.getElementById("site-signup-email").value.trim().toLowerCase();
-    const password = document.getElementById("site-signup-password").value;
-    const confirmPassword = document.getElementById("site-signup-confirm").value;
-
-    if (password !== confirmPassword) {
-      setMessage(signupMessage, "รหัสผ่านและการยืนยันรหัสผ่านไม่ตรงกัน", "error");
-      return;
-    }
-
-    try {
-      localStorage.setItem(KEYS.name, name);
-      localStorage.setItem(KEYS.phone, phone);
-      localStorage.setItem(KEYS.email, email);
-      localStorage.setItem(KEYS.passwordHash, await hashPassword(password));
-      document.getElementById("site-login-email").value = email;
-      document.getElementById("site-login-password").value = "";
-      showAccountView("login");
-      setMessage(loginMessage, "สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ", "success");
-    } catch (error) {
-      console.error("Account signup failed", error);
-      setMessage(signupMessage, "ไม่สามารถสมัครสมาชิกได้ กรุณาลองใหม่", "error");
-    }
-  });
-
   document.getElementById("site-login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const email = document.getElementById("site-login-email").value.trim().toLowerCase();
     const password = document.getElementById("site-login-password").value;
     const remember = document.getElementById("site-login-remember").checked;
     try {
-      const correctEmail = localStorage.getItem(KEYS.email);
-      const correctHash = localStorage.getItem(KEYS.passwordHash);
+      const correctEmail = getAccount("email");
+      const correctHash = getAccount("passwordHash");
       const enteredHash = await hashPassword(password);
-      if (!correctHash || email !== correctEmail || enteredHash !== correctHash) {
+      if (!correctHash || email !== correctEmail?.trim().toLowerCase() || enteredHash !== correctHash) {
         setMessage(loginMessage, "อีเมลหรือรหัสผ่านไม่ถูกต้อง", "error");
         return;
       }
       localStorage.removeItem(KEYS.loggedIn);
       sessionStorage.removeItem(KEYS.loggedIn);
+      localStorage.removeItem("isLoggedIn");
       (remember ? localStorage : sessionStorage).setItem(KEYS.loggedIn, "true");
+      loginPassword.value = "";
+      showPassword(false);
       updateAccountTriggers();
       showAccountView("account");
       setMessage(accountMessage, "เข้าสู่ระบบสำเร็จ", "success");
@@ -413,32 +354,18 @@
   document.getElementById("site-logout-button").addEventListener("click", () => {
     localStorage.removeItem(KEYS.loggedIn);
     sessionStorage.removeItem(KEYS.loggedIn);
+    localStorage.removeItem("isLoggedIn");
     updateAccountTriggers();
     showAccountView("login");
     setMessage(loginMessage, "ออกจากระบบเรียบร้อยแล้ว", "success");
   });
 
-  document.getElementById("site-tracking-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const input = document.getElementById("site-tracking-input");
-    const trackingNumber = input.value.trim().toUpperCase();
-    const message = document.getElementById("site-tracking-message");
-    if (!trackingNumber) {
-      setMessage(message, "กรุณากรอกหมายเลขพัสดุ", "error");
-      return;
-    }
-
-    const demoStatus = { JIB111: 1, JIB222: 2, JIB333: 3, JIB444: 4 };
-    const statusNames = ["เตรียมสินค้า", "ส่งออกจากคลัง", "อยู่ระหว่างขนส่ง", "จัดส่งสำเร็จ"];
-    const currentStep = demoStatus[trackingNumber] || 1;
-    document.getElementById("site-tracking-number").textContent = trackingNumber;
-    document.getElementById("site-tracking-status").textContent = `${statusNames[currentStep - 1]} (ข้อมูลตัวอย่าง)`;
-    document.querySelectorAll(".tracking-step").forEach((step, index) => {
-      step.classList.toggle("is-active", index < currentStep);
-    });
-    document.getElementById("site-tracking-result").hidden = false;
-    setMessage(message, `พบข้อมูลตัวอย่างสำหรับ ${trackingNumber}`, "success");
-  });
-
   updateAccountTriggers();
+  const params = new URLSearchParams(location.search);
+  if (params.get("login") === "1") {
+    openAccount();
+    if (params.get("signup") === "success" && !isLoggedIn()) {
+      setMessage(loginMessage, "สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ", "success");
+    }
+  }
 })();
