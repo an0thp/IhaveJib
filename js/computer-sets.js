@@ -98,7 +98,6 @@ function renderSets() {
   }).join('');
 }
 Object.values(setsControls).forEach(control => control.addEventListener('input', renderSets));
-document.getElementById('sets-search').addEventListener('submit', event => { event.preventDefault(); renderSets(); });
 const setsCategoryToggle = document.getElementById('sets-category-toggle');
 const setsCategoryMenu = document.getElementById('sets-category-menu');
 setsCategoryToggle?.addEventListener('click', event => {

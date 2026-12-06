@@ -71,6 +71,15 @@
   height: 20px;
 }
 
+.home-search-submit {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
 .site-main-search > input {
   width: 100%;
   height: 42px;

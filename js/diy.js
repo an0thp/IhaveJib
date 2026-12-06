@@ -245,19 +245,6 @@ diyElements.reset.addEventListener("click", () => {
   renderDiyProducts();
 });
 
-const headerSearch = document.getElementById("sets-search");
-const headerQuery = document.getElementById("sets-query");
-headerSearch.addEventListener("submit", event => {
-  event.preventDefault();
-  const query = headerQuery.value.trim();
-  const matchedCategory = diyCategories.find(category => (diyProducts[category.id] || []).some(product => product.name.toLocaleUpperCase("th-TH").includes(query.toLocaleUpperCase("th-TH"))));
-  if (matchedCategory) diyActiveCategory = matchedCategory.id;
-  diyElements.search.value = query;
-  renderDiyCategories();
-  renderDiyProducts();
-  document.getElementById("builder").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-
 const categoryToggle = document.getElementById("sets-category-toggle");
 const categoryMenu = document.getElementById("sets-category-menu");
 categoryToggle.addEventListener("click", event => {

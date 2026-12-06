@@ -16,7 +16,6 @@
   const empty = document.getElementById("blog-empty");
   const loadMore = document.getElementById("blog-load-more");
   const queryInput = document.getElementById("blog-query");
-  const headerQuery = document.getElementById("blog-header-query");
 
   const escapeHtml = (value) => String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -89,7 +88,6 @@
     state.category = "ทั้งหมด";
     state.visible = 9;
     queryInput.value = value;
-    headerQuery.value = value;
     renderCategories();
     render();
   };
@@ -106,12 +104,6 @@
   document.getElementById("blog-search").addEventListener("submit", (event) => {
     event.preventDefault();
     setQuery(queryInput.value);
-  });
-
-  document.getElementById("blog-header-search").addEventListener("submit", (event) => {
-    event.preventDefault();
-    setQuery(headerQuery.value);
-    document.querySelector(".blog-intro").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   loadMore.addEventListener("click", () => {

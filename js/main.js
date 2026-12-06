@@ -43,18 +43,11 @@ function initPromotionPopup() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".category-dropdown-link").forEach(link => {
-    const title = link.querySelector(".title")?.textContent.trim();
-    const destination = title === "คอมพิวเตอร์เซตโปรโมชั่น" ? "computer-sets.html"
-      : title === "จัดสเปกคอม" ? "diy.html" : "";
-    if (!destination) return;
-    link.setAttribute("role", "link");
-    link.tabIndex = 0;
-    link.addEventListener("click", () => { window.location.href = destination; });
-    link.addEventListener("keydown", event => {
-      if (event.key === "Enter") window.location.href = destination;
-    });
-  });
+  const params = new URLSearchParams(location.search);
+  if (params.has("q")) {
+    window.location.replace(`category.html?${new URLSearchParams({ q: params.get("q") })}`);
+    return;
+  }
   initPromotionPopup();
   applyJibContent();
   initStickyHeaderAndDropdowns();
@@ -1029,19 +1022,6 @@ function initWishlistAndSearch() {
       );
     }
   });
-
-  const searchInput = document.getElementById("search-input");
-  if (searchInput) {
-    searchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        const q = searchInput.value.trim();
-        if (q) {
-          showToast(`ผลการค้นหาสำหรับ: "${q}" (ระบบจำลอง Mockup)`);
-        }
-      }
-    });
-  }
 
   // Global internal-link guard. Product cards inside draggable carousels can
   // cancel their native click, so route local product links during capture.

@@ -57,9 +57,9 @@
         </a>
         <a class="site-mobile-tracking" href="tracking.html" aria-label="เช็คสถานะการจัดส่ง"><img src="assets/images/icons/truck.svg" width="24" height="24" alt=""></a>
       </div>
-      <form id="site-mobile-search" class="site-mobile-search" role="search">
+      <form id="site-mobile-search" class="site-mobile-search" action="category.html" role="search">
         <button type="submit" aria-label="ค้นหา"><img src="assets/images/icons/search.svg" alt=""></button>
-        <input id="site-mobile-search-input" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า">
+        <input id="site-mobile-search-input" name="q" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้า">
       </form>
     </header>`;
   document.body.insertAdjacentHTML("beforeend", mobileHeader);
@@ -134,25 +134,6 @@
     </nav>`;
   document.body.insertAdjacentHTML("beforeend", mobileNavigation);
 
-  const mobileSearchForm = document.getElementById("site-mobile-search");
-  const mobileSearchInput = document.getElementById("site-mobile-search-input");
-  mobileSearchForm?.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const query = mobileSearchInput.value.trim();
-    if (!query) return;
-    const targetInput = Array.from(document.querySelectorAll('input[type="search"], input.search-field'))
-      .find((input) => input !== mobileSearchInput && !input.closest(".site-mobile-top-header"));
-    if (!targetInput) {
-      window.location.assign(`index.html?q=${encodeURIComponent(query)}`);
-      return;
-    }
-    targetInput.value = query;
-    targetInput.dispatchEvent(new Event("input", { bubbles: true }));
-    const targetForm = targetInput.closest("form");
-    if (targetForm) targetForm.requestSubmit();
-    else targetInput.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
-  });
-
   const mobileCategoryButton = document.querySelector(".site-mobile-category-button");
   const mobileCategoryPanel = document.getElementById("site-mobile-category-explorer");
   const mobileCategoryGridView = mobileCategoryPanel?.querySelector(".mobile-category-grid-view");
@@ -161,6 +142,43 @@
   const mobileCategorySubList = mobileCategoryPanel?.querySelector(".mobile-category-sub-list");
 
   const categoryUrl = (category, child) => `category.html?category=${encodeURIComponent(category.key)}&sub=${encodeURIComponent(child)}`;
+
+  const desktopSubcategories = {
+    notebook: { "โน้ตบุ๊คเล่นเกม": "โน้ตบุ๊กเล่นเกม", "โน้ตบุ๊คบางเบา": "โน้ตบุ๊กบางเบา", "โน้ตบุ๊คสำหรับองค์กร": "โน้ตบุ๊กสำหรับองค์กร" },
+    cpu: { INTEL: "ซีพียู Intel", AMD: "ซีพียู AMD" },
+    gpu: { "NVIDIA GEFORCE": "NVIDIA GeForce", "AMD RADEON": "AMD Radeon", "NVIDIA PRO": "การ์ดจอสำหรับทำงาน" },
+    mainboard: { INTEL: "เมนบอร์ด Intel", AMD: "เมนบอร์ด AMD" },
+    ram: { "RAM NOTEBOOK": "แรมโน้ตบุ๊ก" },
+    storage: { "การ์ด M.2": "SSD M.2" },
+    gaming: { "คีย์บอร์ด": "เกมมิ่งคีย์บอร์ด", "เมาส์": "เกมมิ่งเมาส์", "จอยสติ๊ก": "เกมคอนโทรลเลอร์" },
+    cooling: { "พัดลมซีพียู": "ซิงค์ลม" },
+    software: { "วินโดว์": "Windows", "ไมโครซอฟท์ออฟฟิศ": "Microsoft Office", "โปรแกรมป้องกันไวรัส": "โปรแกรมรักษาความปลอดภัย" }
+  };
+  const navigateOnActivation = (entry, destination) => {
+    entry.setAttribute("role", "link");
+    entry.tabIndex = 0;
+    entry.addEventListener("click", () => window.location.assign(destination));
+    entry.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") window.location.assign(destination);
+    });
+  };
+  const categoryLabels = new Map(mobileCategoryData.map((item) => [item.label.replace(/\s+/g, ""), item]));
+  categoryLabels.set("โน๊ตบุ๊ค", categoryLabels.get("โน้ตบุ๊ก"));
+  document.querySelectorAll(".dropdown-scroll").forEach((menu) => {
+    for (const group of menu.children) {
+      const entry = group.querySelector(":scope > .category-dropdown-link");
+      const label = entry?.querySelector(".title")?.textContent.replace(/\s+/g, "");
+      const category = categoryLabels.get(label);
+      if (!category) continue;
+      const destination = category.key === "diy" ? "diy.html"
+        : category.key === "computer-set" ? "computer-sets.html" : categoryUrl(category, "ดูทั้งหมด");
+      navigateOnActivation(entry, destination);
+      group.querySelectorAll(".mega-menu .category-dropdown-link").forEach((child) => {
+        const title = child.querySelector(".title")?.textContent.trim();
+        if (title) navigateOnActivation(child, categoryUrl(category, desktopSubcategories[category.key]?.[title] || title));
+      });
+    }
+  });
 
   const renderMobileSubcategory = (categoryKey) => {
     const selected = mobileCategoryData.find((item) => item.key === categoryKey) || mobileCategoryData[2];
