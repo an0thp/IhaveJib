@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.replace(`category.html?${new URLSearchParams({ q: params.get("q") })}`);
     return;
   }
-  initPromotionPopup();
+  if (params.get("login") !== "1") initPromotionPopup();
   applyJibContent();
   initStickyHeaderAndDropdowns();
   initAllCarousels();

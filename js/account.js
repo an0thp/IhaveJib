@@ -1,11 +1,6 @@
-(() => {
-  const KEYS = {
-    name: "jibAccountName",
-    phone: "jibAccountPhone",
-    email: "jibAccountEmail",
-    passwordHash: "jibAccountPasswordHash",
-    loggedIn: "jibAccountLoggedIn"
-  };
+(async () => {
+  if (!window.JIBAccount) await import("./account-store.js");
+  const account = window.JIBAccount;
 
   const accountMarkup = `
     <dialog id="site-account-dialog" class="site-dialog" aria-labelledby="account-dialog-title">
@@ -27,17 +22,6 @@
           <p id="site-login-message" class="account-message" role="status"></p>
         </section>
 
-        <section class="account-view" data-account-view="account" hidden>
-          <h2>บัญชีของฉัน</h2>
-          <p class="site-dialog-lead">ข้อมูลบัญชีที่บันทึกไว้ในเบราว์เซอร์นี้</p>
-          <div class="account-profile">
-            <div class="account-profile-row"><span>ชื่อ</span><strong id="site-account-name">-</strong></div>
-            <div class="account-profile-row"><span>อีเมล</span><strong id="site-account-email">-</strong></div>
-            <div class="account-profile-row"><span>โทรศัพท์</span><strong id="site-account-phone">-</strong></div>
-          </div>
-          <button id="site-logout-button" class="account-secondary" type="button">ออกจากระบบ</button>
-          <p id="site-account-message" class="account-message" role="status"></p>
-        </section>
       </div>
     </dialog>`;
 
@@ -252,25 +236,11 @@
   });
 
   const accountDialog = document.getElementById("site-account-dialog");
-  const accountViews = [...accountDialog.querySelectorAll("[data-account-view]")];
   const loginMessage = document.getElementById("site-login-message");
-  const accountMessage = document.getElementById("site-account-message");
-
-  const setMessage = (element, text = "", type = "") => {
-    element.textContent = text;
-    element.className = `account-message${type ? ` is-${type}` : ""}`;
+  const setMessage = (text = "", type = "") => {
+    loginMessage.textContent = text;
+    loginMessage.className = "account-message" + (type ? " is-" + type : "");
   };
-
-  const getAccount = (key) => {
-    const legacyKeys = { name: "signupName", email: "signupEmail", passwordHash: "signupPasswordHash" };
-    return localStorage.getItem(localStorage.getItem(KEYS.passwordHash) || !legacyKeys[key]
-      ? KEYS[key] : legacyKeys[key]);
-  };
-
-  const isLoggedIn = () => localStorage.getItem(KEYS.loggedIn) === "true"
-    || sessionStorage.getItem(KEYS.loggedIn) === "true"
-    || (Boolean(localStorage.getItem("signupPasswordHash"))
-      && localStorage.getItem("isLoggedIn") === "true");
 
   const openDialog = (dialog) => {
     if (typeof dialog.showModal === "function") {
@@ -285,55 +255,91 @@
     else dialog.removeAttribute("open");
   };
 
-  const showAccountView = (name) => {
-    accountViews.forEach((view) => { view.hidden = view.dataset.accountView !== name; });
-    setMessage(loginMessage);
-    setMessage(accountMessage);
-    if (name === "account") {
-      document.getElementById("site-account-name").textContent = getAccount("name") || "-";
-      document.getElementById("site-account-email").textContent = getAccount("email") || "-";
-      document.getElementById("site-account-phone").textContent = localStorage.getItem(KEYS.phone) || "-";
-    }
-  };
-
   const hasOriginalUI = Boolean(document.getElementById("loginPopup"));
   const accountTriggers = [...document.querySelectorAll('[aria-label="Toggle User Dialog"], [aria-label="เข้าสู่ระบบ"]')];
   const trackingTriggers = [...document.querySelectorAll('#checkTrackingNumber, [aria-label="บริการจัดส่ง"]')];
-
-  const initialsFor = (name) => Array.from(name.trim()).filter((char) => char !== " ").slice(0, 2).join("").toUpperCase();
-
+  document.body.insertAdjacentHTML("beforeend", `
+    <nav id="site-account-menu" aria-label="เมนูบัญชี" hidden>
+      <a href="profile.html"><img src="assets/images/icons/user.svg" alt="">บัญชีของฉัน</a>
+      <a href="wishlist.html"><img src="assets/images/icons/heart.svg" alt="">รายการสินค้าโปรด</a>
+      <button type="button"><img src="assets/images/icons/arrow-right.svg" alt="">ออกจากระบบ</button>
+    </nav>`);
+  const accountMenu = document.getElementById("site-account-menu");
+  let activeTrigger = null;
+  const closeMenu = () => {
+    accountMenu.hidden = true;
+    activeTrigger?.setAttribute("aria-expanded", "false");
+    activeTrigger = null;
+  };
   const updateAccountTriggers = () => {
-    const loggedIn = isLoggedIn();
-    const initials = initialsFor(getAccount("name") || "JIB");
-    accountTriggers.forEach((trigger) => {
-      trigger.classList.toggle("account-logged-in", loggedIn);
-      trigger.setAttribute("aria-label", loggedIn ? "บัญชีของฉัน" : "เข้าสู่ระบบ");
+    const profile = account.profile();
+    const initials = Array.from((profile.name || profile.email || "").trim()).slice(0, 2).join("").toUpperCase();
+    for (const trigger of accountTriggers) {
+      trigger.classList.toggle("account-logged-in", Boolean(profile.email));
+      trigger.setAttribute("aria-label", profile.email ? "บัญชีของฉัน" : "เข้าสู่ระบบ");
+      trigger.setAttribute("aria-controls", profile.email ? accountMenu.id : accountDialog.id);
+      trigger.setAttribute("aria-expanded", "false");
       let badge = trigger.querySelector(".account-trigger-initials");
       if (!badge) {
         badge = document.createElement("span");
         badge.className = "account-trigger-initials";
+        badge.setAttribute("aria-hidden", "true");
         trigger.appendChild(badge);
       }
       badge.textContent = initials;
-    });
+    }
+    closeMenu();
   };
 
-  const openAccount = () => {
-    showAccountView(isLoggedIn() ? "account" : "login");
-    const savedEmail = getAccount("email");
-    if (savedEmail) document.getElementById("site-login-email").value = savedEmail;
+  const openLogin = () => {
+    if (hasOriginalUI) {
+      window.dispatchEvent(new Event("jib-open-original-login"));
+      return;
+    }
+    setMessage();
+    document.getElementById("site-login-email").value = account.lastEmail();
     openDialog(accountDialog);
   };
+  const openMenu = (trigger) => {
+    const wasOpen = activeTrigger === trigger;
+    closeMenu();
+    if (wasOpen) return;
+    const rect = trigger.getBoundingClientRect();
+    const mobile = Boolean(trigger.closest(".site-mobile-bottom-nav"));
+    accountMenu.style.right = Math.max(12, document.documentElement.clientWidth - rect.right) + "px";
+    accountMenu.style.top = mobile ? "auto" : rect.bottom + 8 + "px";
+    accountMenu.style.bottom = mobile ? innerHeight - rect.top + 8 + "px" : "auto";
+    accountMenu.hidden = false;
+    activeTrigger = trigger;
+    trigger.setAttribute("aria-expanded", "true");
+    accountMenu.querySelector("a").focus({ preventScroll: true });
+  };
 
-  if (hasOriginalUI) document.getElementById("myAccountBtn").addEventListener("click", openAccount);
-
-  (hasOriginalUI ? [] : accountTriggers).forEach((trigger) => {
+  for (const trigger of accountTriggers) {
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
-      event.stopPropagation();
-      openAccount();
+      if (account.current()) openMenu(trigger);
+      else openLogin();
     });
+  }
+  document.addEventListener("click", (event) => {
+    if (activeTrigger && !activeTrigger.contains(event.target) && !accountMenu.contains(event.target)) closeMenu();
   });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeTrigger) {
+      activeTrigger.focus();
+      closeMenu();
+    }
+  });
+  window.addEventListener("resize", closeMenu);
+  window.addEventListener("scroll", closeMenu, { passive: true });
+  accountMenu.querySelector("button").addEventListener("click", () => {
+    const trigger = activeTrigger;
+    account.logout();
+    trigger?.focus();
+  });
+  window.addEventListener("jib-account-changed", updateAccountTriggers);
+  window.addEventListener("pageshow", updateAccountTriggers);
 
   (hasOriginalUI ? [] : trackingTriggers).forEach((trigger) => {
     trigger.addEventListener("click", (event) => {
@@ -361,56 +367,23 @@
   passwordToggle.addEventListener("click", () => showPassword(loginPassword.type === "password"));
   accountDialog.addEventListener("close", () => showPassword(false));
 
-  const hashPassword = async (password) => {
-    const bytes = new TextEncoder().encode(password);
-    const hash = await crypto.subtle.digest("SHA-256", bytes);
-    return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-  };
-
   document.getElementById("site-login-form").addEventListener("submit", async (event) => {
     event.preventDefault();
-    const email = document.getElementById("site-login-email").value.trim().toLowerCase();
-    const password = document.getElementById("site-login-password").value;
+    const email = document.getElementById("site-login-email").value;
     const remember = document.getElementById("site-login-remember").checked;
     try {
-      const correctEmail = getAccount("email");
-      const correctHash = getAccount("passwordHash");
-      const enteredHash = await hashPassword(password);
-      if (!correctHash || email !== correctEmail?.trim().toLowerCase() || enteredHash !== correctHash) {
-        setMessage(loginMessage, "อีเมลหรือรหัสผ่านไม่ถูกต้อง", "error");
+      if (!await account.login(email, loginPassword.value, remember)) {
+        setMessage("อีเมลหรือรหัสผ่านไม่ถูกต้อง", "error");
         return;
       }
-      localStorage.removeItem(KEYS.loggedIn);
-      sessionStorage.removeItem(KEYS.loggedIn);
-      localStorage.removeItem("isLoggedIn");
-      (remember ? localStorage : sessionStorage).setItem(KEYS.loggedIn, "true");
       loginPassword.value = "";
-      showPassword(false);
-      updateAccountTriggers();
-      showAccountView("account");
-      setMessage(accountMessage, "เข้าสู่ระบบสำเร็จ", "success");
+      closeDialog(accountDialog);
     } catch (error) {
       console.error("Account login failed", error);
-      setMessage(loginMessage, "ไม่สามารถเข้าสู่ระบบได้ กรุณาลองใหม่", "error");
+      setMessage("ไม่สามารถเข้าสู่ระบบได้ กรุณาลองใหม่", "error");
     }
   });
 
-  document.getElementById("site-logout-button").addEventListener("click", () => {
-    localStorage.removeItem(KEYS.loggedIn);
-    sessionStorage.removeItem(KEYS.loggedIn);
-    localStorage.removeItem("isLoggedIn");
-    if (hasOriginalUI) window.dispatchEvent(new Event("jib-account-changed"));
-    else updateAccountTriggers();
-    showAccountView("login");
-    setMessage(loginMessage, "ออกจากระบบเรียบร้อยแล้ว", "success");
-  });
-
-  if (!hasOriginalUI) updateAccountTriggers();
-  const params = new URLSearchParams(location.search);
-  if (!hasOriginalUI && params.get("login") === "1") {
-    openAccount();
-    if (params.get("signup") === "success" && !isLoggedIn()) {
-      setMessage(loginMessage, "สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ", "success");
-    }
-  }
+  updateAccountTriggers();
+  if (!hasOriginalUI && !account.current() && new URLSearchParams(location.search).get("login") === "1") openLogin();
 })();

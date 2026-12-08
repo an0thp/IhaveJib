@@ -5,19 +5,6 @@
   font-family: "Noto Sans Thai", sans-serif;
 }
 
-.category-page .sets-category-toggle {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding-inline: 14px;
-  border: 0;
-  border-radius: 6px;
-  background: #f6f9fc;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
 .category-main {
   width: min(1320px, calc(100% - 40px));
   margin: 30px auto 64px;

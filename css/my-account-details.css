@@ -1,0 +1,16 @@
+.member-address-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.member-address-grid li, .member-payment { padding: 18px; overflow-wrap: anywhere; }
+.member-address-grid h2 { margin: 0 0 8px; font-size: 17px; }
+.member-address-grid p { margin: 8px 0; }
+.member-address-grid .member-actions { margin-top: 12px; }
+.member-detail-note { margin: 0 0 14px; color: #626f84; font-size: 13px; }
+.member-payment { display: grid; gap: 10px; }
+.member-payment label { padding: 10px 12px; border: 1px solid var(--site-border); border-radius: 8px; }
+.member-payment input { accent-color: var(--site-accent); }

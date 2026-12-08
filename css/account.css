@@ -378,3 +378,48 @@
 @media (prefers-reduced-motion: reduce) {
   .site-dialog[open] { animation: none; }
 }
+#site-account-menu {
+  position: fixed;
+  z-index: 1500;
+  width: min(232px, calc(100vw - 24px));
+  padding: 6px;
+  border: 1px solid var(--site-border, #dae1e7);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 25px #2b344526;
+}
+
+#site-account-menu[hidden] { display: none; }
+
+#site-account-menu :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--site-text, #2b3445);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+#site-account-menu :is(a, button):is(:hover, :focus-visible) {
+  background: var(--site-page-bg, #f6f9fc);
+  color: var(--site-accent, #d4001a);
+}
+
+#site-account-menu img { width: 19px; height: 19px; }
+
+.site-mobile-bottom-nav .account-logged-in > img { display: none; }
+.site-main-actions .account-logged-in .account-trigger-initials { width: auto; height: auto; }
+.site-mobile-bottom-nav .account-logged-in .account-trigger-initials {
+  position: static;
+  width: 25px;
+  height: 25px;
+  transform: none;
+}

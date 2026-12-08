@@ -48,16 +48,16 @@
       if (section) section.open = true;
     }, true);
 
-    const saveOrder = (expectedItems, customer) => {
+    const saveOrder = (expectedItems, customer, accountEmail) => {
       const items = cart.getItems();
-      if (!canOrder(items) || JSON.stringify(items) !== JSON.stringify(expectedItems)) {
+      if (window.JIBAccount.current() !== accountEmail || !canOrder(items) || JSON.stringify(items) !== JSON.stringify(expectedItems)) {
         return null;
       }
       const now = new Date();
       const date = now.toISOString();
       const suffix = Array.from(crypto.getRandomValues(new Uint8Array(4)), (byte) => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
       const orderNumber = `JIB${date.slice(2, 10).replaceAll("-", "")}${suffix}`;
-      const order = { orderNumber, createdAt: date, customer, items, total: totalFor(items), simulated: true };
+      const order = { orderNumber, createdAt: date, accountEmail, customer, items, total: totalFor(items), simulated: true };
       const orders = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
       localStorage.setItem(ORDERS_KEY, JSON.stringify([order, ...orders]));
       cart.clear();
@@ -73,13 +73,14 @@
         return;
       }
       const customer = Object.fromEntries(new FormData(form));
+      const accountEmail = window.JIBAccount.current();
       submitting = true;
       errorMessage.textContent = "";
       render();
       try {
         const orderNumber = navigator.locks?.request
-          ? await navigator.locks.request("jib-demo-checkout", () => saveOrder(expectedItems, customer))
-          : saveOrder(expectedItems, customer);
+          ? await navigator.locks.request("jib-demo-checkout", () => saveOrder(expectedItems, customer, accountEmail))
+          : saveOrder(expectedItems, customer, accountEmail);
         if (!orderNumber) {
           errorMessage.textContent = "ตะกร้ามีการเปลี่ยนแปลง กรุณาตรวจสอบรายการอีกครั้ง";
           return;

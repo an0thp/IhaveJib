@@ -3,13 +3,19 @@
   const selector = "[data-wishlist-id]";
   const read = () => {
     try {
-      const items = JSON.parse(localStorage.getItem(key) || "[]");
+      const items = window.JIBAccount.current() ? window.JIBAccount.get("wishlist", [])
+        : JSON.parse(localStorage.getItem(key) || "[]");
       return new Set(Array.isArray(items) ? items.map(String) : []);
     } catch {
       return new Set();
     }
   };
 
+  const save = (saved) => {
+    if (window.JIBAccount.current()) window.JIBAccount.set("wishlist", [...saved]);
+    else localStorage.setItem(key, JSON.stringify([...saved]));
+    window.dispatchEvent(new Event("jib-wishlist-changed"));
+  };
   const render = (root, saved = read()) => {
     const buttons = root.matches?.(selector) ? [root] : root.querySelectorAll(selector);
     for (const button of buttons) {
@@ -33,7 +39,7 @@
       const added = !saved.delete(id);
       if (added) saved.add(id);
       try {
-        localStorage.setItem(key, JSON.stringify([...saved]));
+        save(saved);
       } catch {
         notify("ไม่สามารถบันทึกรายการโปรดได้");
         return;
@@ -42,8 +48,9 @@
       notify(added ? "เพิ่มสินค้าลงในรายการโปรดแล้ว" : "นำสินค้าออกจากรายการโปรดแล้ว");
     });
     window.addEventListener("storage", (event) => {
-      if (event.key === key || event.key === null) render(document);
+      if (event.key === key || event.key?.endsWith(":wishlist") || event.key === null) render(document);
     });
+    window.addEventListener("jib-account-changed", () => render(document));
     window.addEventListener("pageshow", () => render(document));
     new MutationObserver((records) => {
       const saved = read();
@@ -55,5 +62,12 @@
     }).observe(document.body, { childList: true, subtree: true });
   };
 
-  window.JIBWishlist = { bind };
+  window.JIBWishlist = {
+    bind,
+    ids: () => [...read()],
+    remove(id) {
+      const saved = read();
+      if (saved.delete(id)) save(saved);
+    }
+  };
 })();

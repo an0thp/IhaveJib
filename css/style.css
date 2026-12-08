@@ -2732,22 +2732,6 @@ li:has(.styles_line__9cnCg) {
   animation: 0.5s ease-in-out 0s 1 normal none running styles_wobble__8fhxB;
 }
 
-.csUqpO > .kTqIEV {
-  width: 170px;
-  gap: 10px;
-  padding: 0 14px;
-  border-radius: 5px;
-  box-shadow: 0 2px 5px rgb(43 52 69 / 12%);
-}
-
-.csUqpO > .kTqIEV .dropdown-icon {
-  transform: rotate(0deg);
-}
-
-.csUqpO > .kTqIEV[aria-expanded="true"] .dropdown-icon {
-  transform: rotate(90deg);
-}
-
 .csUqpO > .ipvrUu {
   width: 334px;
   max-width: calc(100vw - 32px);
@@ -2816,11 +2800,6 @@ li:has(.styles_line__9cnCg) {
   .jpwElL .eARoIR .fjWfhi { max-width: 820px; }
   .jpwElL .eARoIR .search-field { height: 42px; }
   .jpwElL .gArmAP { height: 55px; }
-  .jpwElL .gArmAP .nav-link { font-size: 13px; }
-  .jpwElL .gArmAP .csUqpO > .kTqIEV > :first-child svg {
-    width: 20px;
-    height: 20px;
-  }
   .jpwElL .gArmAP .iOxhZT > .iODaJx:last-child { margin-left: auto; }
 }
 
@@ -5342,58 +5321,6 @@ input[type="range"]::-webkit-slider-thumb:hover {
   color: rgb(125, 135, 156);
 }
 
-.kTqIEV {
-  display: flex;
-  width: 100%;
-  -webkit-box-pack: center;
-  justify-content: center;
-  -webkit-box-align: center;
-  align-items: center;
-  outline: none;
-  cursor: pointer;
-  padding: 11px 1.5rem;
-  font-weight: 600;
-  font-family: inherit;
-  color: rgb(43, 52, 69);
-  background: rgb(246, 249, 252);
-  transition: 150ms ease-in-out;
-  line-height: 1;
-  border-width: medium;
-  border-style: none;
-  border-color: currentcolor;
-  border-image: none;
-  height: 40px;
-  font-size: 14px;
-  border-radius: 5px;
-}
-
-.kTqIEV:focus {
-  box-shadow:
-    rgba(0, 0, 0, 0.06) 0px 3px 3px -2px,
-    rgba(0, 0, 0, 0.043) 0px 3px 4px 0px,
-    rgba(0, 0, 0, 0.035) 0px 1px 8px 0px;
-}
-
-.kTqIEV:disabled {
-  background-color: rgb(218, 225, 231);
-  color: rgb(125, 135, 156);
-  border-color: rgb(218, 225, 231);
-  cursor: unset;
-}
-
-.kTqIEV:disabled svg path {
-  fill: rgb(125, 135, 156);
-}
-
-.kTqIEV:disabled svg polyline,
-.kTqIEV:disabled svg polygon {
-  color: rgb(125, 135, 156);
-}
-
-.kTqIEV:hover {
-  background-color: rgb(246, 249, 252);
-}
-
 .hodqBS {
   outline: none;
   border-width: medium;
@@ -7267,10 +7194,8 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 
 .gArmAP .nav-link {
-  font-size: 15px;
   margin-right: 32px;
   cursor: pointer;
-  font-weight: 500;
 }
 
 .gArmAP .nav-link:hover {

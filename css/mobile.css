@@ -189,36 +189,6 @@
     flex: 0 0 42px !important;
   }
 
-  .sets-category-toggle,
-  .sets-page .sets-category-toggle,
-  .gArmAP .csUqpO > .kTqIEV {
-    display: flex !important;
-    width: 42px !important;
-    min-width: 42px !important;
-    height: 36px !important;
-    align-items: center;
-    justify-content: center;
-    gap: 0 !important;
-    border: 0 !important;
-    border-radius: 9px !important;
-    padding: 0 !important;
-    background: #f3f6fa !important;
-    color: #4b566b !important;
-    box-shadow: none !important;
-  }
-
-  .sets-category-toggle > span,
-  .gArmAP .csUqpO > .kTqIEV .jXBHxg,
-  .gArmAP .csUqpO > .kTqIEV .dropdown-icon {
-    display: none !important;
-  }
-
-  .sets-category-toggle img,
-  .gArmAP .csUqpO > .kTqIEV svg {
-    width: 19px !important;
-    height: 19px !important;
-  }
-
   .sets-nav-links,
   .gArmAP .iODaJx {
     display: flex !important;
@@ -245,7 +215,6 @@
     margin: 0 !important;
     border-bottom-width: 2px;
     padding: 14px 0 11px !important;
-    font-size: 12px !important;
     line-height: 20px;
     white-space: nowrap;
   }
@@ -419,9 +388,7 @@
     overflow: visible !important;
   }
 
-  .sets-category-toggle,
-  .sets-page .sets-category-toggle,
-  .gArmAP .csUqpO > .kTqIEV {
+  .site-category-toggle {
     position: absolute !important;
     width: 1px !important;
     min-width: 1px !important;
