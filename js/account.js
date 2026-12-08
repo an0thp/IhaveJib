@@ -50,7 +50,7 @@
         <a class="site-mobile-brand" href="index.html" aria-label="หน้าแรก JIB">
           <img src="assets/images/logo_c.png" alt="JIB">
         </a>
-        <a class="site-mobile-nearby" href="contact.html">
+        <a class="site-mobile-nearby" href="https://www.jib.co.th/web/branch" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-12A7 7 0 1 0 5 9c0 5.8 7 12 7 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.3" fill="currentColor"/></svg>
           <span>ค้นหาร้านค้าใกล้คุณ</span>
           <svg class="site-mobile-nearby-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -164,6 +164,29 @@
   };
   const categoryLabels = new Map(mobileCategoryData.map((item) => [item.label.replace(/\s+/g, ""), item]));
   categoryLabels.set("โน๊ตบุ๊ค", categoryLabels.get("โน้ตบุ๊ก"));
+  const desktopToggle = document.querySelector("[data-desktop-category-toggle]");
+  if (desktopToggle) {
+    const menu = document.getElementById(desktopToggle.getAttribute("aria-controls"));
+    menu.innerHTML = mobileCategoryData.map((category) => {
+      const href = category.key === "diy" ? "diy.html"
+        : category.key === "computer-set" ? "computer-sets.html" : categoryUrl(category, "ดูทั้งหมด");
+      return `<a href="${href}"><img src="assets/images/icons/${category.icon}" alt="">${category.label.replace("\n", " ")}</a>`;
+    }).join("");
+    const setMenuOpen = (open) => {
+      menu.hidden = !open;
+      desktopToggle.setAttribute("aria-expanded", String(open));
+    };
+    desktopToggle.addEventListener("click", () => setMenuOpen(menu.hidden));
+    document.addEventListener("click", (event) => {
+      if (!menu.hidden && !desktopToggle.parentElement.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !menu.hidden) {
+        setMenuOpen(false);
+        desktopToggle.focus();
+      }
+    });
+  }
   document.querySelectorAll(".dropdown-scroll").forEach((menu) => {
     for (const group of menu.children) {
       const entry = group.querySelector(":scope > .category-dropdown-link");

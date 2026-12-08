@@ -1551,8 +1551,13 @@
     display: contents !important;
   }
 
-  #special-deals-carousel .wishlist-btn {
+  .sc-9450aca3-0 .wishlist-btn:disabled {
     display: none !important;
+  }
+
+  .sc-9450aca3-0 .wishlist-btn[data-wishlist-id] {
+    right: 10px;
+    opacity: 1;
   }
 
   #special-deals-carousel .esoikI {
@@ -1667,7 +1672,6 @@
     display: contents !important;
   }
 
-  #new-arrivals-carousel .wishlist-btn,
   #new-arrivals-carousel .dxjDKr,
   #new-arrivals-carousel .sc-950339a4-0 {
     display: none !important;
@@ -1752,7 +1756,6 @@
     display: contents !important;
   }
 
-  .by-order-carousel .wishlist-btn,
   .by-order-carousel .sc-9450aca3-0 > a + a {
     display: none !important;
   }
@@ -1823,10 +1826,6 @@
   .pc-set-section .iykgWA,
   .pc-set-section .kIGLwb {
     display: contents !important;
-  }
-
-  .pc-set-section .wishlist-btn {
-    display: none !important;
   }
 
   .pc-set-section .bpSIhB {
@@ -1920,10 +1919,6 @@
     display: contents !important;
   }
 
-  .notebook-section .wishlist-btn {
-    display: none !important;
-  }
-
   .notebook-section .bpSIhB {
     order: 1;
     width: 100% !important;
@@ -2014,10 +2009,6 @@
   .accessories-section .wAZkf .iykgWA,
   .accessories-section .wAZkf .hNsEGU {
     display: contents !important;
-  }
-
-  .accessories-section .wAZkf .wishlist-btn {
-    display: none !important;
   }
 
   .accessories-section .wAZkf .esoikI {

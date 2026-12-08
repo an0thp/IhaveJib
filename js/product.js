@@ -146,16 +146,8 @@
       document.querySelectorAll("[data-product-panel]").forEach((panel) => { panel.hidden = selected !== "all" && panel.dataset.productPanel !== selected; });
     });
 
-    document.getElementById("product-wishlist").addEventListener("click", (event) => {
-      if (!product) return;
-      const key = "jibWishlist";
-      const saved = new Set(JSON.parse(localStorage.getItem(key) || "[]"));
-      if (saved.has(product.id)) saved.delete(product.id); else saved.add(product.id);
-      localStorage.setItem(key, JSON.stringify([...saved]));
-      event.currentTarget.classList.toggle("is-active", saved.has(product.id));
-      event.currentTarget.textContent = saved.has(product.id) ? "♥" : "♡";
-      toast(saved.has(product.id) ? "เพิ่มในรายการโปรดแล้ว" : "นำออกจากรายการโปรดแล้ว");
-    });
+    if (product) document.getElementById("product-wishlist").dataset.wishlistId = product.id;
+    window.JIBWishlist.bind(toast);
 
     document.getElementById("product-share").addEventListener("click", async () => {
       try {
