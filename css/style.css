@@ -2918,7 +2918,7 @@ img[src*="/banner/original/20241007103147_1.jpg"] {
 }
 
 .by-order-carousel .sc-9450aca3-0 > a + a,
-.by-order-carousel .wishlist-btn {
+.by-order-carousel .wishlist-btn:disabled {
   display: none !important;
 }
 
@@ -7337,7 +7337,8 @@ input[type="range"]::-webkit-slider-thumb:hover {
   box-shadow: rgba(214, 33, 39, 0.15) 0px 8px 20px;
 }
 
-.fFqkzh:hover .wishlist-btn {
+.fFqkzh:hover .wishlist-btn,
+.fFqkzh:focus-within .wishlist-btn {
   right: 10px;
   opacity: 1;
 }
@@ -11025,4 +11026,14 @@ body {
   .eBlDxT {
     min-height: 827px;
   }
+}
+.product-card-unavailable a:not([href]),
+.product-card-unavailable button:disabled {
+  cursor: default;
+}
+
+#notebook,
+#notebooks,
+#diy-products {
+  scroll-margin-top: 116px;
 }

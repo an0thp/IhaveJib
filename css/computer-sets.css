@@ -332,7 +332,7 @@
 .sets-card img { width: 100%; height: 100%; object-fit: contain; transition: transform .2s ease; }
 .sets-card h2 { margin: 10px 0; display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.4; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; }
 .sets-price { color: #d62127; font-size: 18px; font-weight: 700; }
-.sets-card del { margin-left: 5px; font-size: 11px; }
+.sets-card del { display: inline-block; max-width: 100%; font-size: 11px; overflow-wrap: anywhere; }
 .sets-discount { position: absolute; z-index: 1; top: 10px; left: 10px; padding: 5px 9px; border-radius: 24px; color: #fff; background: #d4001a; font-size: 12px; font-weight: 700; }
 .sets-specs { margin-top: 18px; color: #64748b; font-size: 12px; line-height: 1.6; }
 .sets-home-footer { margin-top: 0; background: #000; color: #fff; }

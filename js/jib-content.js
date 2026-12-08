@@ -34,7 +34,7 @@ function applyJibContent() {
   const products = data.products.map(p => {
     const product = catalog.get(p.id);
     return {
-      id: p.id, name_th: product.title, image: product.image, url: p.url,
+      id: product.id, name_th: product.title, image: product.image, url: product.url,
       price_sale: product.price || null, price_before: product.original || null,
       size_guide_th: '', property: [], discount: '', pcSpecs: getPcSetSpecs(p.title),
       notebookSpecs: window.JIB_NOTEBOOK_SPECS?.[p.id] || '',
@@ -97,6 +97,28 @@ function applyJibContent() {
     ["products194372_150.jpg", { id: "88495", model: "M-N507N/D712G-M3634" }],
     ["products194314_150.jpg", { id: "87781", model: "LOQ 32Q-10" }]
   ]);
+  // These exact models have a JIB listing, but no record in the local catalog.
+  const officialCardPages = new Map([
+    ["products194356_150.jpg", ["VM240FA-WPC006WA", "https://www.jib.co.th/web/product/readProduct/87746/145/ALL-IN-ONE--ออลอินวัน--ASUS-V200-AiO-VM240FA-WPC006WA---WHITE"]],
+    ["products194345_150.jpg", ["XQ2766X", "https://www.jib.co.th/web/index.php/product/readProduct/88984/1"]],
+    ["products194316_150.jpg", ["A31 PLUS TG ARGB (WHITE)", "https://www.jib.co.th/web/product/readProduct/79952/184/CASE--เคส--ASUS-A31-PLUS---ATX-WHITE"]],
+    ["products194315_150.jpg", ["A31 PLUS TG ARGB (BLACK)", "https://www.jib.co.th/web/product/readProduct/79951/184/CASE--เคส--ASUS-A31-PLUS---ATX-BLACK"]],
+    ["products194313_150.jpg", ["LEGION 27-1r", "https://www.jib.co.th/web/product/readProduct/87783"]],
+    ["products89941_800.jpg", ["AD18XL-52-B-F", "https://jib.co.th/web/product/readProduct/68743/1263/GAMING-CHAIR--"]],
+    ["products89948_800.jpg", ["AD18XL-52-B-PV/C", "https://www.jib.co.th/web/product/readProduct/68742/1263/GAMING-CHAIR--"]],
+    ["products89775_800.jpg", ["AD12YXL-17-B-PV", "https://www.jib.co.th/web/product/readProduct/62259/1657/GAMING-CHAIR--เก้าอี้เกมมิ่ง--ANDA-SEAT-KAISER-FRONTIER-SIZE-XL--AD12YXL-17-B-PV---BLACK---สินค้าต้องประกอบก่อนใช้งาน-"]],
+    ["products100042_800.jpg", ["AD-WY-01-GGF", "https://www.jib.co.th/web/product/readProduct/68741/61/GAMING-CHAIR--%E0%B9%80%E0%B8%81%E0%B9%89%E0%B8%B2%E0%B8%AD%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A1%E0%B8%B4%E0%B9%88%E0%B8%87--ANDASEAT-X-AIR-MEGA-ERGONOMIC-MESH--AD-WY-01-GGF---GRAY---ASSEMBLY-REQUIRED-"]],
+    ["products100109_800.jpg", ["AD-D-DD1-1600L-01-B", "https://www.jib.co.th/web/product/readProduct/71936/2970/GAMING-DESK--โต๊ะเกมมิ่ง--ANDA-SEAT-TERMINATOR--BLACK---AD-D-DD1-1600L-01-B-"]],
+    ["products102329_800.jpg", ["AD18YC-06-B-PV/C-D01", "https://www.jib.co.th/web/product/readProduct/76308/1657/GAMING-CHAIR--%E0%B9%80%E0%B8%81%E0%B9%89%E0%B8%B2%E0%B8%AD%E0%B8%B5%E0%B9%89%E0%B9%80%E0%B8%81%E0%B8%A1%E0%B8%A1%E0%B8%B4%E0%B9%88%E0%B8%87--ANDA-SEAT-PHANTOM-3-PRO---BLACK--AD18YC-06-B-PV-C-D01-"]],
+    ["products102435_800.jpg", ["ONEX-GX3-BK", "https://www.jib.co.th/web/product/readProduct/34626/1814/GAMING-CHAIR--เก้าอี้เกมมิ่ง--ONEX-GX3--BLACK-"]],
+    ["products102468_800.jpg", ["EP-OC0004", "https://jib.co.th/web/product/readProduct/60590/2436/GAMING-CHAIR--"]],
+    ["products118789_800.jpg", ["EP-OC0003", "https://www.jib.co.th/web/product/readProduct/60589/2436/GAMING-CHAIR--เก้าอี้เกมมิ่ง--ERGOPIXEL-GAMING-VIRTUOSO-SOLIDA--EP-OC0003---BLACK---สินค้าต้องประกอบก่อนใช้งาน-"]],
+    ["products118976_800.jpg", ["AD12YXL-17-G-F-G01", "https://www.jib.co.th/web/product/readProduct/76300/1657/GAMING-CHAIR--เก้าอี้เกมมิ่ง--ANDA-SEAT-KAISER-2-PRO-XL---GREY-FABRIC--AD12YXL-17-G-F-G01-"]],
+    ["products119000_800.jpg", ["AD12YXL-17-WB-PV-B01", "https://www.jib.co.th/web/product/readProduct/79680"]],
+    ["products119380_800.jpg", ["AD-D-DD1-1600L-02-B", "https://jib.co.th/web/product/readProduct/71938"]],
+    ["products124431_800.jpg", ["9103-53974", "https://jib.co.th/web/product/readProduct/70800/UPS--"]],
+    ["products124435_800.jpg", ["9103-83A46", "https://www.jib.co.th/web/product/readProduct/70601/"]]
+  ]);
   const comparableTitle = (title) => title.replace(/^\[BY ORDER\]\s*/i, "").replace(/\s+/g, " ").trim().toLowerCase();
   document.querySelectorAll('.sc-9450aca3-0').forEach(card => {
     const heading = card.querySelector('h3');
@@ -105,25 +127,47 @@ function applyJibContent() {
       const title = comparableTitle(heading.textContent);
       const matches = catalog.products.filter((product) => comparableTitle(product.title) === title);
       const image = card.querySelector('img');
-      const verified = verifiedCardModels.get(image?.getAttribute('src')?.split('/').pop());
+      const imageName = image?.getAttribute('src')?.split('/').pop();
+      const verified = verifiedCardModels.get(imageName);
       const catalogProduct = verified && catalog.get(verified.id);
       const confirmedProduct = catalogProduct && title.includes(verified.model.toLowerCase())
         && comparableTitle(catalogProduct.title).includes(verified.model.toLowerCase());
       const product = confirmedProduct ? catalogProduct : (matches.length === 1 ? matches[0] : null);
+      const [officialModel, officialUrl] = officialCardPages.get(imageName) || [];
+      const destination = product?.url || (officialModel && title.includes(officialModel.toLowerCase()) ? officialUrl : "");
       if (confirmedProduct) {
         heading.textContent = heading.title = product.title;
         image.src = product.image;
         image.alt = product.title;
         image.removeAttribute('srcset');
       }
-      card.querySelectorAll('a').forEach((link) => { link.href = product?.url || "product.html"; });
+      card.querySelectorAll('a').forEach((link) => {
+        if (destination) link.href = destination;
+        else link.removeAttribute('href');
+        if (destination && !product) {
+          link.target = '_blank';
+          link.rel = 'noopener';
+        }
+      });
+      const wishlist = card.querySelector('.wishlist-btn');
+      if (wishlist) {
+        if (product) wishlist.dataset.wishlistId = product.id;
+        else wishlist.disabled = true;
+      }
+      if (!product) {
+        if (!destination) card.classList.add('product-card-unavailable');
+        card.querySelectorAll('del, .sc-950339a4-0').forEach((element) => element.remove());
+      }
       const price = card.querySelector('.dXeyHt span');
-      if (price) price.textContent = product ? (product.price ? formatBaht(product.price) : "สอบถามราคา") : "ไม่พบข้อมูลสินค้า";
+      if (price) price.textContent = product ? (product.price ? formatBaht(product.price) : "สอบถามราคา")
+        : destination ? "ดูข้อมูลที่ JIB" : "ไม่พร้อมจำหน่าย";
       return;
     }
     const p=pick(heading.textContent); heading.textContent=p.name_th;
     const img=card.querySelector('img'); if(img){img.src=p.image;img.alt=p.name_th;img.removeAttribute('srcset');}
     card.querySelectorAll('a').forEach(a => {a.href=p.url;});
+    const wishlist = card.querySelector('.wishlist-btn');
+    if (wishlist) wishlist.dataset.wishlistId = p.id;
     const price=card.querySelector('.dXeyHt span');
     heading.title=p.name_th;
 
@@ -190,12 +234,14 @@ function applyJibContent() {
   const detail=document.querySelector('.ModalStoreLocator_storeDetail__4LHoI p');if(detail)detail.textContent=data.branches[0].detail;
   const locTitle=document.querySelector('.ModalStoreLocator_titlestore__SZG_W');if(locTitle)locTitle.textContent='สาขา JIB';
   document.querySelectorAll('.fxiIXh').forEach((h,i)=>{
-    const b=banners[i];if(!b)return;h.textContent=b.title;
+    const article = window.JIB_BLOG_ARTICLES?.[i];
+    if (!article) return;
+    h.textContent = article.title;
     const card=h.closest('.sc-a8a7b0bb-0');if(!card)return;
-    const img=card.querySelector('img');if(img){img.src=b.image;img.alt=b.title;}
-    const desc=card.querySelector('.iFqTkC');if(desc)desc.textContent='ดูรายละเอียดสินค้าและเงื่อนไขโปรโมชั่นที่ JIB Online';
-    const date=card.querySelector('.eaFmUZ');if(date)date.textContent='JIB Online';
-    card.querySelectorAll('a').forEach(a=>a.href=b.url);
+    const img=card.querySelector('img');if(img){img.src=article.image;img.alt=article.title;img.removeAttribute('srcset');}
+    const desc=card.querySelector('.iFqTkC');if(desc)desc.textContent=article.category;
+    const date=card.querySelector('.eaFmUZ');if(date)date.textContent=new Intl.DateTimeFormat('th-TH', {dateStyle:'medium'}).format(new Date(article.date + 'T00:00:00'));
+    card.querySelectorAll('a').forEach(a=>a.href=article.url);
   });
   document.querySelectorAll('p').forEach(p=>{
     if(p.textContent.includes('iHAVECPU'))p.textContent='เลือกอุปกรณ์ประกอบคอมพิวเตอร์และตรวจสอบรายละเอียดสินค้าได้ที่ JIB Online';
@@ -212,13 +258,6 @@ function applyJibContent() {
     const isBanner=/banner|slide|article|popup/i.test(img.src);
     img.src=isBanner?b.image:'assets/images/logo.png';img.alt=isBanner?b.title:'JIB';img.removeAttribute('srcset');
     if(img.closest('a'))img.closest('a').href=isBanner?b.url:data.source;
-  });
-  document.querySelectorAll('a').forEach(a=>{
-    if(a.closest('#new-arrivals-carousel') || a.closest('.wAZkf')) return;
-    const title=a.textContent.trim();
-    const category=data.categories.find(c=>c.title===title);
-    if(category)a.href=category.url;
-    else if(/ihavecpu|javascript:void|^#$/.test(a.getAttribute('href')||''))a.href=data.source;
   });
   document.querySelector('meta[property="og:image"]')?.setAttribute('content','assets/images/logo.png');
 }

@@ -32,7 +32,9 @@
 
   const discovery = window.JIBProductDiscovery;
   const isSearch = params.has("q");
-  const hasCategory = !isSearch || params.has("category");
+  const isNewArrivals = params.get("collection") === "new" && !isSearch;
+  const newArrivalIds = new Set(["88495", "bundle-51470", "bundle-51464", "bundle-51463", "87781"]);
+  const hasCategory = (!isSearch && !isNewArrivals) || params.has("category");
   const initialQuery = params.get("q")?.trim() || "";
   const meta = hasCategory && Object.hasOwn(categoryMeta, categoryKey) ? categoryMeta[categoryKey] : null;
   const title = document.getElementById("category-title");
@@ -68,6 +70,9 @@
       const mobileInput = document.getElementById("site-mobile-search-input");
       if (mobileInput) mobileInput.value = initialQuery;
     });
+  } else if (isNewArrivals) {
+    title.textContent = listTitle.textContent = "สินค้ามาใหม่";
+    description.textContent = "รุ่นจากส่วนสินค้ามาใหม่ที่มีรายละเอียดในแค็ตตาล็อกนี้";
   } else {
     const name = meta?.title || "ไม่พบหมวดหมู่สินค้า";
     title.textContent = subcategory === "ดูทั้งหมด" ? name : `${name} · ${subcategory}`;
@@ -92,9 +97,10 @@
 
   const render = () => {
     const query = isSearch ? initialQuery : search.value.trim();
-    const list = isSearch && !discovery.normalize(query) ? [] : discovery.find({
+    let list = isSearch && !discovery.normalize(query) ? [] : discovery.find({
       query, category: hasCategory ? categoryKey : undefined, subcategory: hasCategory ? subcategory : undefined
     });
+    if (isNewArrivals) list = list.filter((product) => newArrivalIds.has(product.id));
     if (sort.value === "name") list.sort((a, b) => a.title.localeCompare(b.title, "th"));
     if (sort.value === "price-asc" || sort.value === "price-desc") {
       const direction = sort.value === "price-asc" ? 1 : -1;

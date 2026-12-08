@@ -15,7 +15,7 @@
  * 8.  initNotebookSectionTabs()     - แท็บสลับหมวดหมู่สินค้าโน้ตบุ๊ก
  * 9.  initDiySectionTabs()          - แท็บสลับหมวดหมู่อุปกรณ์ประกอบคอม DIY
  * 10. initAccessoriesSectionTabs() - แท็บสลับหมวดหมู่อุปกรณ์เสริม & เกมมิ่งเกียร์
- * 11. initWishlistAndSearch()      - ระบบบันทึก Wishlist (หัวใจ) และการพิมพ์ค้นหาสินค้า
+ * 11. JIBWishlist.bind()           - ระบบบันทึก Wishlist (หัวใจ)
  * ==============================================================================
  */
 
@@ -61,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initNotebookSectionTabs();
   initDiySectionTabs();
   initAccessoriesSectionTabs();
-  initWishlistAndSearch();
+  window.JIBWishlist.bind(showToast);
 });
 
 /** Apply JIB source data without changing the existing DOM layout. */
@@ -671,8 +671,8 @@ function buildStandardCardHtml(item, showSpecsTable = false) {
   return `
     <div spacing="6" class="sc-3f18f585-0 ewceoS" style="padding: 0.35rem;">
       <div cursor="unset" class="sc-671425b7-0 sc-a8a7b0bb-0 sc-9450aca3-0 dmoqKi dqptNV fFqkzh">
-        <button class="sc-86b57026-0 sc-9450aca3-3 cFDNiF bAuRp wishlist-btn" aria-label="Toggle Wishlist">${HEART_SVG}</button>
-        <a href="${item.url || 'https://www.jib.co.th/web/'}" style="text-decoration: none; color: inherit; display: block;">
+        <button class="sc-86b57026-0 sc-9450aca3-3 cFDNiF bAuRp wishlist-btn" type="button" data-wishlist-id="${item.id}" aria-label="รายการโปรด">${HEART_SVG}</button>
+        <a href="${item.url}" style="text-decoration: none; color: inherit; display: block;">
           ${hasDiscount ? `<div font-size="12px" font-weight="600" color="ihavecpu.text" class="sc-950339a4-0 dxjDKr">${item.discount}</div>` : ""}
           <div cursor="unset" class="sc-671425b7-0 sc-9450aca3-1 hGzReW iykgWA">
             <div cursor="unset" class="sc-671425b7-0 sc-9450aca3-2 hGzReW bpSIhB">
@@ -687,7 +687,7 @@ function buildStandardCardHtml(item, showSpecsTable = false) {
             </div>
           </div>
         </a>
-        <a href="javascript:void(0)" style="text-decoration: none; color: inherit; display: block;">
+        <a href="${item.url}" style="text-decoration: none; color: inherit; display: block;">
           ${bottomHtml}
         </a>
       </div>
@@ -955,8 +955,8 @@ function initAccessoriesSectionTabs() {
             <div class="slideInner___2mfX9 carousel__inner-slide" style="position: unset;">
               <div height="100%" width="100%" display="flex" cursor="unset" class="sc-671425b7-0 hgussb">
                 <div cursor="unset" class="sc-671425b7-0 sc-a8a7b0bb-0 sc-9450aca3-0 dmoqKi dqptNV fFqkzh">
-                  <button class="sc-86b57026-0 sc-9450aca3-3 cFDNiF bAuRp wishlist-btn" aria-label="Toggle Wishlist">${HEART_SVG}</button>
-                  <a href="${item.url || 'https://www.jib.co.th/web/'}" style="text-decoration: none; color: inherit; display: block;">
+                  <button class="sc-86b57026-0 sc-9450aca3-3 cFDNiF bAuRp wishlist-btn" type="button" data-wishlist-id="${item.id}" aria-label="รายการโปรด">${HEART_SVG}</button>
+                  <a href="${item.url}" style="text-decoration: none; color: inherit; display: block;">
                     <div cursor="unset" class="sc-671425b7-0 sc-9450aca3-1 hGzReW iykgWA">
                       <div cursor="unset" class="sc-671425b7-0 sc-9450aca3-2 hGzReW esoikI">
                         <img src="${item.image}" alt="${item.name_th || ""}" style="width: 100%; height: 100%; object-fit: contain;" />
@@ -979,74 +979,6 @@ function initAccessoriesSectionTabs() {
       }
     });
   });
-}
-
-/**
- * 11. Wishlist Heart Toggle & Search Input
- */
-function initWishlistAndSearch() {
-  let productPointerStart = null;
-  document.addEventListener("pointerdown", (e) => {
-    const target = e.target && e.target.nodeType === Node.ELEMENT_NODE
-      ? e.target
-      : e.target && e.target.parentElement;
-    const link = target && target.closest("a[href*='product.html?id=']");
-    productPointerStart = link
-      ? { link, x: e.clientX, y: e.clientY }
-      : null;
-  }, true);
-
-  document.addEventListener("pointerup", (e) => {
-    if (!productPointerStart) return;
-    const start = productPointerStart;
-    productPointerStart = null;
-    const moved = Math.hypot(e.clientX - start.x, e.clientY - start.y);
-    if (moved > 7) return;
-    const href = (start.link.getAttribute("href") || "").trim();
-    if (!/^(?:\.\/)?product\.html\?id=(?:bundle-)?\d+(?:[&#]|$)/i.test(href)) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    window.location.assign(href);
-  }, true);
-
-  document.body.addEventListener("click", (e) => {
-    const wishBtn = e.target.closest(".wishlist-btn");
-    if (wishBtn) {
-      e.preventDefault();
-      e.stopPropagation();
-      const active = wishBtn.classList.toggle("is-active");
-      showToast(
-        active
-          ? "เพิ่มสินค้าลงในรายการโปรดแล้ว"
-          : "นำสินค้าออกจากรายการโปรดแล้ว",
-      );
-    }
-  });
-
-  // Global internal-link guard. Product cards inside draggable carousels can
-  // cancel their native click, so route local product links during capture.
-  document.addEventListener("click", (e) => {
-    const target = e.target && e.target.nodeType === Node.ELEMENT_NODE
-      ? e.target
-      : e.target && e.target.parentElement;
-    const link = target && target.closest("a");
-    if (!link) return;
-    const href = (link.getAttribute("href") || "").trim();
-    if (/^(?:\.\/)?product\.html\?id=(?:bundle-)?\d+(?:[&#]|$)/i.test(href)) {
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      window.location.assign(href);
-      return;
-    }
-    if (
-      href === "javascript:void(0)" ||
-      href === "#" ||
-      href === "" ||
-      href.toLowerCase().includes("ihavecpu.com")
-    ) {
-      e.preventDefault();
-    }
-  }, true);
 }
 
 let toastTimeout = null;
