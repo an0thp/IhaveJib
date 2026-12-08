@@ -26,18 +26,14 @@ signupForm.addEventListener("submit", async (event) => {
   const submitButton = signupForm.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   try {
-    const bytes = new TextEncoder().encode(password);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    const hash = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
-    const firstName = document.getElementById("firstName").value.trim();
-    const lastName = document.getElementById("lastName").value.trim();
-    localStorage.setItem("jibAccountName", `${firstName} ${lastName}`);
-    localStorage.setItem("jibAccountPhone", document.getElementById("phone").value.trim());
-    localStorage.setItem("jibAccountEmail", document.getElementById("email").value.trim().toLowerCase());
-    localStorage.setItem("jibAccountPasswordHash", hash);
-    localStorage.removeItem("jibAccountLoggedIn");
-    localStorage.removeItem("isLoggedIn");
-    sessionStorage.removeItem("jibAccountLoggedIn");
+    const name = [document.getElementById("firstName").value, document.getElementById("lastName").value].map((part) => part.trim()).join(" ");
+    const phone = document.getElementById("phone").value.trim();
+    const birthday = document.getElementById("birthday").value;
+    if (!await window.JIBAccount.signup(document.getElementById("email").value, password, { name, phone, birthday })) {
+      signupMessage.textContent = "อีเมลนี้ถูกใช้สมัครสมาชิกแล้ว";
+      submitButton.disabled = false;
+      return;
+    }
     window.location.assign("index.html?login=1&signup=success");
   } catch (error) {
     console.error("Account signup failed", error);

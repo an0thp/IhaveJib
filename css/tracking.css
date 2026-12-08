@@ -1,9 +1,18 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, sans-serif; background: #f7faff; }
-#backToHome { width: fit-content; text-decoration: none; }
+.tracking-page {
+    background: #f7faff;
+}
+
+@media (min-width: 901px) {
+    .tracking-page .site-main-search > input { align-self: flex-start; }
+    .tracking-page .site-header-action { font-weight: 600; }
+}
+
 #trackingInput:focus-visible { outline: 2px solid #ad0006; outline-offset: -2px; }
 
 #trackingPage {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: normal;
     width: 100%;
     padding: 40px 2.7%;
     background-color: #f7faff;
@@ -51,6 +60,13 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f7faff; }
     overflow: hidden;
 }
 
+#trackingForm input,
+#trackingForm button {
+    border-radius: 0;
+    font-family: Arial;
+    line-height: normal;
+}
+
 #trackingInput {
     flex: 1;
     min-width: 0;
@@ -59,6 +75,7 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f7faff; }
 
     border: none;
     outline: none;
+    color: #000;
     font-size: 17px;
 }
 
@@ -106,27 +123,6 @@ body { margin: 0; font-family: Arial, sans-serif; background: #f7faff; }
     #trackingForm button {
         padding: 0 17px;
     }
-}
-
-/* ================= BACK TO HOME ================= */
-
-#backToHome {
-    display: block;
-    margin-bottom: 20px;
-    padding: 10px 20px;
-
-    background-color: #ffffff;
-    color: #222222;
-    border: 1px solid #dddddd;
-    border-radius: 8px;
-
-    font-family: inherit;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-#backToHome:hover {
-    background-color: #eeeeee;
 }
 
 /* ===== ผลการค้นหาพัสดุ ===== */
