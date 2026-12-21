@@ -78,60 +78,44 @@
       </div>
     </section>
 
-    <section class="diy-intro">
-      <div>
-        <h2>จัดสเปคคอมจากสินค้า JIB</h2>
-        <p>เลือกอุปกรณ์ทีละหมวด ตรวจสอบรายการที่เลือก และดูยอดรวมของชุดสเปคได้ทันที</p>
-      </div>
-      <a href="https://www.jib.co.th/web/pcsetspec/main" target="_blank" rel="noopener">ข้อมูลจาก JIB Online ↗</a>
-    </section>
-
     <section id="builder" class="diy-builder" aria-labelledby="builder-title">
-      <div class="diy-mode-row">
-        <div>
-          <p class="diy-label">รูปแบบการจัดสเปค</p>
+      <div class="diy-layout">
+        <aside class="diy-side" aria-label="สรุปชุดสเปค">
           <div class="diy-mode-switch" role="group" aria-label="รูปแบบการจัดสเปค">
-            <button type="button" class="is-active">แบบคลาสสิก</button>
-            <button type="button" id="diy-show-selected">รายการที่เลือก <span id="diy-mode-count">0</span></button>
+            <button type="button" class="is-active" aria-pressed="true">แบบคลาสสิก</button>
+            <button type="button" id="diy-mode-3d" aria-pressed="false">3D Builder<span class="diy-new-badge">NEW</span></button>
           </div>
-        </div>
-        <div class="diy-source-note"><span></span>สินค้า ราคา และรูปจาก JIB PC Set Spec</div>
-      </div>
+          <p id="diy-mode-note" class="diy-mode-note" role="status" hidden>โหมด 3D Builder กำลังพัฒนา เร็ว ๆ นี้</p>
 
-      <div class="diy-builder-layout">
-        <aside class="diy-summary" aria-label="สรุปชุดสเปค">
-          <div class="diy-total-card">
-            <div><span>ยอดรวมทั้งสิ้น</span><strong id="diy-total">฿0.00</strong></div>
-            <p><span id="diy-selected-count">0</span> รายการที่เลือก</p>
+          <div class="diy-side-card">
+            <div class="diy-total-row"><p>ยอดรวมทั้งสิ้น</p><strong id="diy-total">฿0.00</strong></div>
+            <div id="diy-category-list" class="diy-category-list"></div>
+            <button id="diy-build-button" class="diy-build-button" type="button" disabled>สร้างชุดสเปคคอม<span id="diy-selected-count" class="diy-visually-hidden">0</span></button>
+            <button id="diy-reset-button" class="diy-reset-button" type="button" disabled>รีเซ็ต</button>
           </div>
-          <div id="diy-category-list" class="diy-category-list"></div>
-          <button id="diy-build-button" class="diy-build-button" type="button" disabled>สร้างชุดสเปค</button>
-          <button id="diy-reset-button" class="diy-reset-button" type="button" disabled>ล้างรายการทั้งหมด</button>
         </aside>
 
-        <section class="diy-products" aria-labelledby="builder-title">
-          <div class="diy-products-head">
-            <div>
-              <span class="diy-current-icon"><img id="diy-current-icon" src="" alt=""></span>
-              <div><p>เลือกอุปกรณ์</p><h2 id="builder-title">CPU</h2></div>
+        <div class="diy-content">
+          <section class="diy-panel">
+            <h2 id="builder-title">ซีพียู</h2>
+            <div class="diy-toolbar">
+              <label class="diy-search"><img src="assets/images/icons/search.svg" alt=""><input id="diy-search" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้าในหมวดนี้"></label>
+              <label class="diy-sort"><span class="diy-visually-hidden">เรียงตาม</span><select id="diy-sort"><option value="price-asc">ราคาต่ำ-สูง</option><option value="price-desc">ราคาสูง-ต่ำ</option><option value="default">สินค้าแนะนำ</option><option value="name">ชื่อสินค้า A-Z</option></select></label>
             </div>
-            <span id="diy-product-count" class="diy-product-count" role="status"></span>
-          </div>
-          <div class="diy-toolbar">
-            <label class="diy-search"><img src="assets/images/icons/search.svg" alt=""><input id="diy-search" type="search" placeholder="ค้นหาสินค้า" aria-label="ค้นหาสินค้าในหมวดนี้"></label>
-            <label class="diy-sort"><span class="diy-visually-hidden">เรียงตาม</span><select id="diy-sort"><option value="price-asc">ราคาต่ำ-สูง</option><option value="price-desc">ราคาสูง-ต่ำ</option><option value="default">สินค้าแนะนำ</option><option value="name">ชื่อสินค้า A-Z</option></select></label>
             <div class="diy-filter-chips" aria-label="ตัวกรองสินค้า">
               <label class="diy-filter-chip"><select id="diy-filter-brand" aria-label="กรองตาม Brand"><option value="">Brand</option></select></label>
               <label class="diy-filter-chip"><select id="diy-filter-series" aria-label="กรองตาม Series"><option value="">Series</option></select></label>
               <label class="diy-filter-chip"><select id="diy-filter-model" aria-label="กรองตาม Processor Number"><option value="">Processor Number</option></select></label>
               <label class="diy-filter-chip"><select id="diy-filter-socket" aria-label="กรองตาม Socket Type"><option value="">Socket Type</option></select></label>
             </div>
-          </div>
+          </section>
+
           <div id="diy-product-grid" class="diy-product-grid"></div>
           <p id="diy-empty" class="diy-empty" hidden>ไม่พบสินค้าที่ค้นหา</p>
-        </section>
+        </div>
       </div>
     </section>
+
   </main>
 
   <dialog id="diy-summary-dialog" class="diy-dialog">

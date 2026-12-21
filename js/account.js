@@ -48,6 +48,23 @@
     </header>`;
   document.body.insertAdjacentHTML("beforeend", mobileHeader);
 
+  /* พอเลื่อนหน้าจอลงบนมือถือ ให้หัวเว็บยุบแถบดำด้านบนทิ้ง เหลือเฉพาะช่องค้นหา */
+  const mobileTopHeader = document.querySelector(".site-mobile-top-header");
+  if (mobileTopHeader) {
+    const CONDENSE_FROM = 40;
+    let condenseQueued = false;
+    const syncCondensedHeader = () => {
+      condenseQueued = false;
+      mobileTopHeader.classList.toggle("is-condensed", window.scrollY > CONDENSE_FROM);
+    };
+    window.addEventListener("scroll", () => {
+      if (condenseQueued) return;
+      condenseQueued = true;
+      requestAnimationFrame(syncCondensedHeader);
+    }, { passive: true });
+    syncCondensedHeader();
+  }
+
   const mobileCategoryData = [
     { key: "diy", label: "จัดสเปกคอม", icon: "tools.svg", children: ["จัดสเปกคอมตามงบ", "เลือกอุปกรณ์ด้วยตัวเอง", "ดูชุดคอมแนะนำ"] },
     { key: "computer-set", label: "คอมพิวเตอร์เซต\nโปรโมชั่น", icon: "pc-display.svg", children: ["เซตรายเดือน", "เซตโปรโมชั่น", "คอมพร้อมจอ", "ดูทั้งหมด"] },

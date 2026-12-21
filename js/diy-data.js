@@ -1,20 +1,24 @@
 window.JIB_DIY_SOURCE = "https://www.jib.co.th/web/pcsetspec/main";
 
 window.JIB_DIY_CATEGORIES = [
-  { id: "cpu", name: "CPU", icon: "https://www.jib.co.th/img_master/category/original/20170728142617_icon_.png", uiIcon: "assets/images/icons/cpu.svg" },
-  { id: "mainboard", name: "Mainboard", icon: "https://www.jib.co.th/img_master/category/original/20170720162221_icon_.png", uiIcon: "assets/images/icons/motherboard.svg" },
-  { id: "vga", name: "VGA Card", icon: "https://www.jib.co.th/img_master/category/original/20170720161532_icon_.png", uiIcon: "assets/images/icons/gpu-card.svg" },
-  { id: "ram", name: "Memory", icon: "https://www.jib.co.th/img_master/category/original/20170720162010_icon_.png", uiIcon: "assets/images/icons/memory.svg" },
-  { id: "harddisk", name: "Harddisk", icon: "https://www.jib.co.th/web/images/spec/hdd.png", uiIcon: "assets/images/icons/plugin.svg" },
-  { id: "ssd", name: "Solid State Drive", icon: "https://www.jib.co.th/img_master/category/original/20170720162057_icon_.png", uiIcon: "assets/images/icons/plugin.svg" },
-  { id: "m2", name: "M.2", icon: "https://www.jib.co.th/img_master/category/original/20170728142617_icon_.png", uiIcon: "assets/images/icons/plugin.svg" },
-  { id: "pccase", name: "Case", icon: "https://www.jib.co.th/web/images/spec/case.png", uiIcon: "assets/images/icons/case.svg" },
-  { id: "powersupply", name: "Power Supply", icon: "https://www.jib.co.th/img_master/category/original/20170728141935_icon_.png", uiIcon: "assets/images/icons/plugin.svg" },
-  { id: "cpucooler", name: "CPU Cooler", icon: "https://www.jib.co.th/img_master/category/original/20170728144417_icon_.png", uiIcon: "assets/images/icons/fan.svg" },
-  { id: "cpuliquid", name: "CPU Liquid Cooler", icon: "https://www.jib.co.th/img_master/category/original/20170728144417_icon_.png", uiIcon: "assets/images/icons/fan.svg" },
-  { id: "monitor", name: "Monitor", icon: "https://www.jib.co.th/img_master/category/original/20170728142421_icon_.png", uiIcon: "assets/images/icons/display.svg" },
-  { id: "keyboard", name: "Keyboard", icon: "https://www.jib.co.th/web/images/spec/keyboard.png", uiIcon: "assets/images/icons/keyboard.svg" },
-  { id: "mouse", name: "Mouse", icon: "https://www.jib.co.th/web/images/spec/mouse.png", uiIcon: "assets/images/icons/mouse2.svg" }
+  { id: "cpu", name: "ซีพียู", enName: "CPU", uiIcon: "assets/images/icons/cpu.svg" },
+  { id: "mainboard", name: "เมนบอร์ด", enName: "Mainboard", uiIcon: "assets/images/icons/motherboard.svg" },
+  { id: "vga", name: "การ์ดจอ", enName: "VGA Card", uiIcon: "assets/images/icons/gpu-card.svg" },
+  { id: "ram", name: "แรม", enName: "Memory", uiIcon: "assets/images/icons/memory.svg" },
+  { id: "harddisk", name: "ฮาร์ดดิสก์", enName: "Harddisk", uiIcon: "assets/images/icons/hdd.svg" },
+  { id: "ssd", name: "โซลิดสเตตไดรฟ์ (เอสเอสดี)", enName: "Solid State Drive", uiIcon: "assets/images/icons/ssd.svg" },
+  { id: "m2", name: "การ์ด M.2", enName: "M.2", uiIcon: "assets/images/icons/m2.svg" },
+  { id: "powersupply", name: "พาวเวอร์ซัพพลาย", enName: "Power Supply", uiIcon: "assets/images/icons/psu.svg" },
+  { id: "pccase", name: "เคส", enName: "Case", uiIcon: "assets/images/icons/case.svg" },
+  { id: "cpuliquid", name: "ชุดน้ำปิด", enName: "CPU Liquid Cooler", uiIcon: "assets/images/icons/liquid.svg" },
+  { id: "cpucooler", name: "พัดลมซีพียู", enName: "CPU Cooler", uiIcon: "assets/images/icons/fan.svg" },
+  { id: "casefan", name: "พัดลมเคส", enName: "Case Fan", uiIcon: "assets/images/icons/casefan.svg" },
+  { id: "mouse", name: "เมาส์", enName: "Mouse", uiIcon: "assets/images/icons/mouse2.svg" },
+  { id: "keyboard", name: "คีย์บอร์ด", enName: "Keyboard", uiIcon: "assets/images/icons/keyboard.svg" },
+  { id: "monitor", name: "จอมอนิเตอร์", enName: "Monitor", uiIcon: "assets/images/icons/display.svg" },
+  { id: "accessory", name: "อุปกรณ์เสริม", enName: "Accessory", uiIcon: "assets/images/icons/tools.svg" },
+  { id: "gaminggear", name: "เกมมิ่งเกียร์", enName: "Gaming Gear", uiIcon: "assets/images/icons/controller.svg" },
+  { id: "software", name: "ซอฟต์แวร์", enName: "Software", uiIcon: "assets/images/icons/windows.svg" }
 ];
 
 const jibProduct = (id, name, price, image) => ({
@@ -109,5 +113,33 @@ window.JIB_DIY_PRODUCTS = {
     jibProduct(26007, "LOGITECH USB B100 (BLACK)", 120, "https://www.jib.co.th/img_master/product/medium/20260518153352_0000026007_469_1.jpg"),
     jibProduct(14351, "NUBWO SILENT NM019 (BLACK)", 160, "https://www.jib.co.th/img_master/product/medium/202605181528250000014351_1.jpg"),
     jibProduct(14352, "NUBWO SILENT NM019 (RED)", 160, "https://www.jib.co.th/img_master/product/medium/20260518153001_0000014352_469_1.jpg")
+  ],
+  casefan: [
+    jibProduct(80986, "CASE FAN (พัดลมเคส) HUNTKEY GS120 FANTASY - STANDART BLACK", 179, "https://www.jib.co.th/img_master/product/medium/2025101510174380986_1.jpg"),
+    jibProduct(80717, "CASE FAN (พัดลมเคส) ARCTIC P14 PRO PST - 140MM PWM WHITE", 490, "https://www.jib.co.th/img_master/product/medium/2025100213551580717_1.jpg"),
+    jibProduct(65407, "CASE FAN (พัดลมเคส) COUGAR APOLAR 120 ARGB BLACK", 990, "https://www.jib.co.th/img_master/product/medium/2024020810395665407_1.jpg"),
+    jibProduct(79550, "CASE FAN (พัดลมเคส) CORSAIR ICUE LINK LX120-R RGB - 120MM RGB PWM REVERSE SINGLE PACK BLACK", 1290, "https://www.jib.co.th/img_master/product/medium/2025082015410579550_1.jpg"),
+    jibProduct(77606, "CASE FAN (พัดลมเคส) LIAN LI UNI FAN TL140 LCD WIRELESS - WHITE (14TLLCD1W1W)", 1790, "https://www.jib.co.th/img_master/product/medium/2025061313345077606_1.jpg"),
+    jibProduct(80198, "CASE FAN (พัดลมเคส) DEEPCOOL FL12 WH 3 IN 1 - 120MM ARGB PWM WHITE", 2490, "https://www.jib.co.th/img_master/product/medium/2025091510482180198_1.jpg")
+  ],
+  accessory: [
+    jibProduct(45159, "UPS (เครื่องสำรองไฟฟ้า) CYBER POWER UT650EG 650VA/360W (BLACK)", 1400, "https://www.jib.co.th/img_master/product/medium/20250307165538_45159_23_1.jpg"),
+    jibProduct(36759, "UPS (เครื่องสำรองไฟฟ้า) CYBER POWER BU800E 800VA/480WATT (BLACK)", 2100, "https://www.jib.co.th/img_master/product/medium/20250307170246_36759_23_1.jpg"),
+    jibProduct(71718, "UPS (เครื่องสำรองไฟฟ้า) CYBER POWER UT1000EGLCD 1000VA/550WATT TOWER", 2840, "https://www.jib.co.th/img_master/product/medium/2024103109052271718_1.jpg"),
+    jibProduct(45644, "UPS (เครื่องสำรองไฟฟ้า) APC BX950MI-MS (950 VA/520WATT)", 5290, "https://www.jib.co.th/img_master/product/medium/20211004140446_45644_352_1.jpg"),
+    jibProduct(39649, "UPS (เครื่องสำรองไฟฟ้า) EATON 9E 1000VA TOWER (9103-53904) (BLACK)", 14800, "https://www.jib.co.th/img_master/product/medium/2020052617471839649_1.jpg"),
+    jibProduct(88031, "UPS (เครื่องสำรองไฟฟ้า) SYNDOME HE-RT-3K - 3000VA 3000W", 32900, "https://www.jib.co.th/img_master/product/medium/202609291116530000088031_1.jpg")
+  ],
+  gaminggear: [
+    jibProduct(76768, "MOUSE PAD (เมาส์แพด) NUBWO NP-010 - BLACK", 27, "https://www.jib.co.th/img_master/product/medium/2025051615165876768_1.jpg"),
+    jibProduct(83444, "MOUSE PAD (เมาส์แพด) NUBWO NP35 - 250 x 210 x 20 MM BLACK", 49, "https://www.jib.co.th/img_master/product/medium/2026021913353383444_1.jpg"),
+    jibProduct(42301, "MOUSE PAD (เมาส์แพด) NUBWO GALAXY X93L RGB (350 x 300 x 4mm)", 159, "https://www.jib.co.th/img_master/product/medium/2020090214574842301_1.jpg"),
+    jibProduct(77873, "MOUSE PAD (เมาส์แพด) JIB SAMURAI DEVIL-XL", 290, "https://www.jib.co.th/img_master/product/medium/2025062414444977873_1.jpg"),
+    jibProduct(53538, "MOUSE PAD (เมาส์แพด) HYPERX PULSEFIRE MAT CLOTH (M) (360 x 300 x 4mm)", 390, "https://www.jib.co.th/img_master/product/medium/2022060210372953538_1.jpg"),
+    jibProduct(64366, "MOUSE PAD (เมาส์แพด) XTRFY GP5 TROPICAL XL (920 x 400 x 3mm)", 940, "https://www.jib.co.th/img_master/product/medium/2023122110511364366_1.jpg")
+  ],
+  software: [
+    jibProduct(70999, "MICROSOFT OFFICE (ไมโครซอฟต์ ออฟฟิศ) MICROSOFT OFFICE HOME 2024 (FPP) (EP2-06811)", 3490, "https://www.jib.co.th/img_master/product/medium/2024093013082170999_1.jpg"),
+    jibProduct(52544, "MICROSOFT WINDOWS (ไมโครซอฟต์ วินโดวส์) MICROSOFT WINDOWS 11 HOME (ENG / 64 BIT / FPP / USB / HAJ-00090)", 4490, "https://www.jib.co.th/img_master/product/medium/2022040609102852544_1.jpg")
   ]
 };

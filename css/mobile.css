@@ -5,7 +5,8 @@
   display: none;
 }
 
-.by-order-mobile-dots {
+.by-order-mobile-dots,
+.bDTyuX .by-order-mobile-dots {
   display: none;
 }
 
@@ -241,6 +242,7 @@
     border-bottom: 1px solid #e7ebf0;
     background: #fff;
     box-shadow: 0 3px 12px rgba(20, 27, 38, .1);
+    transition: height .22s ease;
   }
 
   .site-mobile-top-row {
@@ -252,6 +254,19 @@
     padding: 0 14px;
     background: #050505;
     box-sizing: border-box;
+    overflow: hidden;
+    transition: height .22s ease, opacity .16s ease;
+  }
+
+  /* เลื่อนลงแล้วยุบเหลือเฉพาะช่องค้นหา */
+  .site-mobile-top-header.is-condensed {
+    height: 56px;
+  }
+
+  .site-mobile-top-header.is-condensed .site-mobile-top-row {
+    height: 0;
+    opacity: 0;
+    pointer-events: none;
   }
 
   .site-mobile-brand {
@@ -394,6 +409,7 @@
     min-width: 1px !important;
     height: 1px !important;
     min-height: 1px !important;
+    padding: 0 !important;
     opacity: 0;
     pointer-events: none;
   }
@@ -889,7 +905,8 @@
     fill: #4b566b !important;
   }
 
-  .by-order-mobile-dots {
+  .by-order-mobile-dots,
+  .bDTyuX .by-order-mobile-dots {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -973,6 +990,14 @@
     height: auto !important;
     aspect-ratio: 16 / 9;
     border-radius: 9px !important;
+    /* กันช่องว่างขาวโพลนตอนที่ iframe ยังโหลดไม่ขึ้นหรือโดนบล็อก */
+    background: #0f0f0f;
+  }
+
+  /* การ์ดวิดีโอต้องกว้างเท่าช่องเสมอ แม้สคริปต์จะยังไม่ได้ปรับขนาดให้ */
+  .eqtdhg .carousel__slide {
+    min-width: 0;
+    flex: 0 0 auto;
   }
 
   .eqtdhg .arrow-button {

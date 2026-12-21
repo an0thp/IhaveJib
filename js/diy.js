@@ -12,11 +12,8 @@ let diyActiveCategory = diyCategories[0]?.id || "cpu";
 const diyElements = {
   categoryList: document.getElementById("diy-category-list"),
   productGrid: document.getElementById("diy-product-grid"),
-  currentIcon: document.getElementById("diy-current-icon"),
   title: document.getElementById("builder-title"),
-  count: document.getElementById("diy-product-count"),
   selectedCount: document.getElementById("diy-selected-count"),
-  modeCount: document.getElementById("diy-mode-count"),
   total: document.getElementById("diy-total"),
   search: document.getElementById("diy-search"),
   sort: document.getElementById("diy-sort"),
@@ -89,10 +86,31 @@ function getDiySelection() {
 function renderDiyCategories() {
   diyElements.categoryList.innerHTML = diyCategories.map(category => {
     const picked = diySelected[category.id];
-    return `<button type="button" class="diy-category-row${category.id === diyActiveCategory ? " is-active" : ""}" data-category="${diyEscape(category.id)}" aria-pressed="${category.id === diyActiveCategory}">
-      <img loading="lazy" src="${diyEscape(category.uiIcon || category.icon)}" alt="">
-      <span class="diy-category-copy"><strong>${diyEscape(category.name)}</strong><small class="${picked ? "is-picked" : ""}" title="${picked ? diyEscape(picked.name) : ""}">${picked ? diyEscape(picked.name) : "ยังไม่ได้เลือก"}</small></span>
-      <span class="diy-category-arrow" aria-hidden="true">›</span>
+    const isActive = category.id === diyActiveCategory;
+    if (picked) {
+      return `<div class="diy-picked-row${isActive ? " is-active" : ""}" data-category="${diyEscape(category.id)}" role="button" tabindex="0" aria-pressed="${isActive}" title="${diyEscape(picked.name)}">
+        <div class="diy-picked-main">
+          <span class="diy-picked-cat">${diyEscape(category.name)}</span>
+          <span class="diy-picked-body">
+            <img loading="lazy" src="${diyEscape(picked.image)}" alt="">
+            <span class="diy-picked-info">
+              <span class="diy-picked-name">${diyEscape(picked.name)}</span>
+              <span class="diy-picked-meta">
+                <a class="diy-picked-chip" href="${diyEscape(picked.detailUrl)}">ดูสเปคอุปกรณ์</a>
+                <span class="diy-picked-qty">x 1</span>
+              </span>
+            </span>
+          </span>
+        </div>
+        <div class="diy-picked-side">
+          <span class="diy-picked-price">${diyMoney(picked.price)}</span>
+          <button type="button" class="diy-picked-remove" data-remove="${diyEscape(category.id)}" aria-label="นำ ${diyEscape(category.name)} ออกจากชุดสเปค"><img src="assets/images/icons/trash.svg" alt=""></button>
+        </div>
+      </div>`;
+    }
+    return `<button type="button" class="diy-category-row${isActive ? " is-active" : ""}" data-category="${diyEscape(category.id)}" aria-pressed="${isActive}">
+      <img loading="lazy" src="${diyEscape(category.uiIcon || category.icon)}" alt="" width="20" height="20">
+      <span class="diy-category-name">${diyEscape(category.name)}</span>
     </button>`;
   }).join("");
 }
@@ -121,6 +139,10 @@ function diyProductSpecs(product) {
   if (diyActiveCategory === "monitor") return [["Screen Size", first(/\b(\d{2}(?:\.\d)?\s*(?:INCH|\"))\b/)], ["Refresh Rate", refreshRate]];
   if (diyActiveCategory === "keyboard") return [["Connection", interfaceName], ["Layout", first(/\b(EN\/TH|EN)\b/)]];
   if (diyActiveCategory === "mouse") return [["Connection", interfaceName], ["Color", color]];
+  if (diyActiveCategory === "casefan") return [["Fan Size", first(/\b(\d{3}MM)\b/)], ["Lighting", /ARGB|RGB/.test(name) ? (name.includes("ARGB") ? "ARGB" : "RGB") : "-"]];
+  if (diyActiveCategory === "accessory") return [["Capacity", first(/\b(\d{3,4}\s*VA)\b/)], ["Power", first(/\b(\d{3,4}\s*(?:W|WATT))\b/)]];
+  if (diyActiveCategory === "gaminggear") return [["Size", first(/\b(\d{3}\s*x\s*\d{3}(?:\s*x\s*\d+)?)\b/i)], ["Color", color]];
+  if (diyActiveCategory === "software") return [["Type", name.includes("OFFICE") ? "Office" : "Windows"], ["License", first(/\b(FPP|OEM|ESD)\b/)]];
   return [["Model", model], ["Details", capacity]];
 }
 
@@ -147,10 +169,7 @@ function renderDiyProducts() {
   const category = diyCategory(diyActiveCategory);
   const products = filteredDiyProducts();
   const selectedId = diySelected[diyActiveCategory]?.id;
-  diyElements.currentIcon.src = category?.uiIcon || category?.icon || "";
-  diyElements.currentIcon.alt = category?.name || "";
   diyElements.title.textContent = category?.name || "";
-  diyElements.count.textContent = `${products.length} รายการ`;
   diyElements.empty.hidden = products.length > 0;
   diyElements.productGrid.innerHTML = products.map(product => {
     const selected = product.id === selectedId;
@@ -160,7 +179,7 @@ function renderDiyProducts() {
       <a class="diy-product-image" href="${localProductUrl}"><img loading="lazy" src="${diyEscape(product.image)}" alt="${diyEscape(product.name)}"></a>
       <a class="diy-product-name" href="${localProductUrl}"><h3 title="${diyEscape(product.name)}">${diyEscape(product.name)}</h3></a>
       <div class="diy-product-specs">${specs.map(([label, value]) => `<div><span>${diyEscape(label)}</span><strong>${diyEscape(value)}</strong></div>`).join("")}</div>
-      <div class="diy-product-bottom"><strong class="diy-product-price">${diyMoney(product.price)}</strong><button type="button" data-select-product="${diyEscape(product.id)}" aria-label="${selected ? "นำสินค้าออกจากชุด" : "เพิ่มสินค้าเข้าชุด"}">${selected ? "✓" : "+"}</button></div>
+      <div class="diy-product-bottom"><strong class="diy-product-price">${diyMoney(product.price)}</strong><button type="button" data-select-product="${diyEscape(product.id)}" aria-label="${selected ? "นำสินค้าออกจากชุด" : "เพิ่มสินค้าเข้าชุด"}">${selected ? "−" : "+"}</button></div>
     </article>`;
   }).join("");
 }
@@ -169,7 +188,6 @@ function renderDiySummary() {
   const selection = getDiySelection();
   const total = selection.reduce((sum, item) => sum + item.product.price, 0);
   diyElements.selectedCount.textContent = selection.length;
-  diyElements.modeCount.textContent = selection.length;
   diyElements.total.textContent = diyMoney(total);
   diyElements.build.disabled = selection.length === 0;
   diyElements.reset.disabled = selection.length === 0;
@@ -217,9 +235,31 @@ function closeDiySummary() {
   else diyElements.dialog.removeAttribute("open");
 }
 
+function removeDiySelection(categoryId) {
+  if (!diySelected[categoryId]) return;
+  delete diySelected[categoryId];
+  saveDiySelection();
+  renderDiySummary();
+  renderDiyProducts();
+}
+
 diyElements.categoryList.addEventListener("click", event => {
-  const button = event.target.closest("[data-category]");
-  if (button) selectDiyCategory(button.dataset.category);
+  const remove = event.target.closest("[data-remove]");
+  if (remove) {
+    event.preventDefault();
+    removeDiySelection(remove.dataset.remove);
+    return;
+  }
+  if (event.target.closest(".diy-picked-chip")) return;
+  const row = event.target.closest("[data-category]");
+  if (row) selectDiyCategory(row.dataset.category);
+});
+diyElements.categoryList.addEventListener("keydown", event => {
+  if (event.key !== "Enter" && event.key !== " ") return;
+  const row = event.target.closest(".diy-picked-row");
+  if (!row) return;
+  event.preventDefault();
+  selectDiyCategory(row.dataset.category);
 });
 diyElements.productGrid.addEventListener("click", event => {
   const button = event.target.closest("[data-select-product]");
@@ -234,7 +274,10 @@ diyElements.sort.addEventListener("change", renderDiyProducts);
   });
 });
 diyElements.build.addEventListener("click", openDiySummary);
-document.getElementById("diy-show-selected").addEventListener("click", openDiySummary);
+
+const diyMode3d = document.getElementById("diy-mode-3d");
+const diyModeNote = document.getElementById("diy-mode-note");
+diyMode3d?.addEventListener("click", () => { if (diyModeNote) diyModeNote.hidden = !diyModeNote.hidden; });
 document.getElementById("diy-dialog-close").addEventListener("click", closeDiySummary);
 document.getElementById("diy-dialog-edit").addEventListener("click", closeDiySummary);
 diyElements.dialog.addEventListener("click", event => { if (event.target === diyElements.dialog) closeDiySummary(); });

@@ -253,11 +253,22 @@ function initAllCarousels() {
     applyResponsiveLayout();
 
     if (isResponsiveProductRail) {
-      let resizeTimer = null;
-      window.addEventListener("resize", () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(applyResponsiveLayout, 120);
-      });
+      // จัดใหม่ทันทีในเฟรมถัดไป ไม่หน่วง 120ms เพราะช่วงที่หน่วงอยู่การ์ดจะยังเป็น
+      // ขนาดเดสก์ท็อปบนจอมือถือ (วิดีโอยูทูปโดนบีบเหลือ 1/3 ของความกว้าง)
+      let layoutQueued = false;
+      const scheduleResponsiveLayout = () => {
+        if (layoutQueued) return;
+        layoutQueued = true;
+        requestAnimationFrame(() => {
+          layoutQueued = false;
+          applyResponsiveLayout();
+        });
+      };
+      window.addEventListener("resize", scheduleResponsiveLayout, { passive: true });
+      window.addEventListener("orientationchange", scheduleResponsiveLayout, { passive: true });
+      const mobileQuery = window.matchMedia("(max-width: 900px)");
+      if (mobileQuery.addEventListener) mobileQuery.addEventListener("change", scheduleResponsiveLayout);
+      else if (mobileQuery.addListener) mobileQuery.addListener(scheduleResponsiveLayout);
     }
 
     if (backBtn) {

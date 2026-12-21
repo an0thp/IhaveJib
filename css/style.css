@@ -2797,8 +2797,8 @@ li:has(.styles_line__9cnCg) {
     box-sizing: border-box;
   }
 
-  .jpwElL .eARoIR .fjWfhi { max-width: 820px; }
-  .jpwElL .eARoIR .search-field { height: 42px; }
+  .jpwElL .eARoIR .fjWfhi { max-width: 740px; }
+  .jpwElL .eARoIR .search-field { height: 44px; }
   .jpwElL .gArmAP { height: 55px; }
   .jpwElL .gArmAP .iOxhZT > .iODaJx:last-child { margin-left: auto; }
 }
@@ -10931,11 +10931,11 @@ body {
   }
 
   .eBlDxT .eEHCMh {
-    min-height: 347px;
+    min-height: 520px;
   }
 
   .eBlDxT .fFqkzh {
-    min-height: 336px;
+    min-height: 508px;
   }
 
   .eBlDxT + .hIoMbs + .RZLXc {
@@ -10961,4 +10961,33 @@ body {
 #notebooks,
 #diy-products {
   scroll-margin-top: 116px;
+}
+
+/* ==========================================================================
+   PC SET CARDS — การ์ดเซตคอมใช้ภาพสี่เหลี่ยมจัตุรัสเต็มความกว้างเหมือนต้นแบบ
+   (iHAVECPU: การ์ด 337x508, ภาพ 319x319, padding 8px)
+   ========================================================================== */
+@media only screen and (min-width: 901px) {
+  .pc-set-section .fFqkzh {
+    padding: 8px;
+  }
+
+  .pc-set-section .iykgWA {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    margin-bottom: 1rem;
+  }
+
+  .pc-set-section .bpSIhB {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 0 12px;
+    border-radius: 8px;
+  }
+
+  .pc-set-section .kIGLwb {
+    width: 100%;
+  }
 }

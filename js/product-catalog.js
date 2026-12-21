@@ -49,3 +49,31 @@
     fromBundle: (item) => products.get(bundleId(item))
   };
 })();
+
+/* --------------------------------------------------------------------------
+   รูปสินค้าที่โหลดไม่ขึ้น (ลิงก์รูปฝั่ง jib.co.th บางตัว 404) ให้สลับเป็นรูป
+   placeholder แทนไอคอนรูปเสียของเบราว์เซอร์ เหมือนที่เว็บต้นแบบทำ
+   -------------------------------------------------------------------------- */
+(() => {
+  const FALLBACK =
+    "data:image/svg+xml;charset=utf-8," +
+    encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">' +
+        '<rect width="200" height="200" fill="#f6f9fc"/>' +
+        '<rect x="52" y="62" width="96" height="76" rx="8" fill="none" stroke="#dae1e7" stroke-width="4"/>' +
+        '<circle cx="78" cy="88" r="9" fill="#dae1e7"/>' +
+        '<path d="M60 130l26-28 20 20 14-12 20 20z" fill="#dae1e7"/>' +
+      "</svg>"
+    );
+
+  document.addEventListener(
+    "error",
+    (event) => {
+      const img = event.target;
+      if (!(img instanceof HTMLImageElement) || img.dataset.imageFallback) return;
+      img.dataset.imageFallback = "1";
+      img.src = FALLBACK;
+    },
+    true
+  );
+})();

@@ -63,12 +63,14 @@ body {
   height: 44px;
   margin-left: 0;
   flex: 1 1 auto;
+  justify-content: center;
   transform: none;
 }
 
 .jpwElL .eARoIR .fjWfhi {
   width: 100%;
-  max-width: none;
+  max-width: 740px;
+  margin-inline: auto;
 }
 
 .sets-header-actions,
@@ -127,10 +129,10 @@ body {
   width: 189px;
   height: 40px;
   gap: 10px;
-  padding: 0 16px;
+  padding: 11px 24px;
   border: 0;
-  border-radius: 6px;
-  background: #f3f6fa;
+  border-radius: 5px;
+  background: #f6f9fc;
   color: var(--site-text);
   font-family: "Noto Sans Thai", "Noto Sans Thai Looped", sans-serif;
   font-size: 14px;
@@ -138,7 +140,7 @@ body {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  box-shadow: 0 2px 5px rgb(43 52 69 / 12%);
+  box-shadow: none;
 }
 
 .site-category-toggle:is(:hover, [aria-expanded="true"]) {
@@ -198,6 +200,10 @@ body {
 .sidebar-menu-icon[data-sidebar-icon="payment"] { --sidebar-icon: url("../assets/images/icons/payment.svg"); }
 .sidebar-menu-icon[data-sidebar-icon="phone"] { --sidebar-icon: url("../assets/images/icons/phone.svg"); }
 .sidebar-menu-icon[data-sidebar-icon="feedback-thumbs-up"] { --sidebar-icon: url("../assets/images/icons/feedback-thumbs-up.svg"); }
+.sidebar-menu-icon[data-sidebar-icon="document"] { --sidebar-icon: url("../assets/images/icons/document.svg"); }
+.sidebar-menu-icon[data-sidebar-icon="x-circle"] { --sidebar-icon: url("../assets/images/icons/x-circle.svg"); }
+.sidebar-menu-icon[data-sidebar-icon="return-box"] { --sidebar-icon: url("../assets/images/icons/return-box.svg"); }
+.sidebar-menu-icon[data-sidebar-icon="chat"] { --sidebar-icon: url("../assets/images/icons/chat.svg"); }
 
 [aria-current="page"] > .sidebar-menu-icon {
   background-color: currentColor;
