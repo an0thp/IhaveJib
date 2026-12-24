@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "IhaveJib",
+    "slug": "ihavejib",
+    "version": "1.0.0",
+    "platforms": ["android"],
+    "android": {
+      "package": "com.ihavejib.preview"
+    }
+  }
+}

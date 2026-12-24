@@ -57,22 +57,26 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  const url = `http://localhost:${PORT}`;
-  console.log("============================================================");
-  console.log(" 🚀 JIB local server is running!");
-  console.log(` 🌐 Open in Browser: ${url}`);
-  console.log(" 🛑 Press Ctrl + C to stop the server.");
-  console.log("============================================================");
+if (require.main === module) {
+  server.listen(PORT, () => {
+    const url = `http://localhost:${PORT}`;
+    console.log("============================================================");
+    console.log(" 🚀 JIB local server is running!");
+    console.log(` 🌐 Open in Browser: ${url}`);
+    console.log(" 🛑 Press Ctrl + C to stop the server.");
+    console.log("============================================================");
 
-  // Auto-open default browser on Windows / macOS / Linux
-  if (!process.env.NO_OPEN) {
-    const startCmd =
-      process.platform === "win32"
-        ? `start "" "${url}"`
-        : process.platform === "darwin"
-          ? `open "${url}"`
-          : `xdg-open "${url}"`;
-    exec(startCmd);
-  }
-});
+    // Auto-open default browser on Windows / macOS / Linux
+    if (!process.env.NO_OPEN) {
+      const startCmd =
+        process.platform === "win32"
+          ? `start "" "${url}"`
+          : process.platform === "darwin"
+            ? `open "${url}"`
+            : `xdg-open "${url}"`;
+      exec(startCmd);
+    }
+  });
+}
+
+module.exports = server;

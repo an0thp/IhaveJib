@@ -86,7 +86,7 @@ IhaveJib/
 
 ## 🚀 5. วิธีการเปิดใช้งานโครงงาน (How to Run)
 
-สามารถเปิดใช้งานได้ 2 รูปแบบตามความสะดวกของผู้ตรวจโครงงาน:
+สามารถเปิดใช้งานผ่าน XAMPP, Node.js หรือ Android Emulator ได้:
 
 ### รูปแบบที่ 1: รันผ่าน XAMPP (Apache Web Server) — *แนะนำสำหรับการส่งงานวิชา Web*
 1. เปิดโปรแกรม **XAMPP Control Panel**
@@ -106,6 +106,20 @@ IhaveJib/
    ```text
    http://localhost:3000/
    ```
+
+### รูปแบบที่ 3: รันผ่าน Expo Go บน Android Emulator
+
+1. เปิด **Android Studio → Device Manager** แล้วกด Start ที่ Emulator ที่ต้องการ
+2. ดับเบิลคลิก **`run-expo.bat`** ในโฟลเดอร์โปรเจกต์ ครั้งแรกจะติดตั้งแพ็กเกจ Expo หรือรันจากเทอร์มินัลที่โฟลเดอร์เดียวกัน:
+
+   ```powershell
+   npm ci --prefix mobile
+   npm run expo:android
+   ```
+
+3. เมื่อ Metro พร้อม ให้กด **`a`** ในเทอร์มินัลเพื่อเปิดแอปใน Expo Go บน Emulator กด **Ctrl+C** เพื่อหยุดทั้ง Metro และเว็บเซิร์ฟเวอร์
+
+แอป Expo SDK 58 อยู่ในโฟลเดอร์ `mobile/` และแสดงเว็บเดิมผ่าน WebView โดยตัวรันเปิดเว็บที่พอร์ต `3100` พร้อมตั้งค่า ADB port reverse ให้ Emulator เรียกเว็บผ่าน `127.0.0.1` ได้ ถ้าแก้ไฟล์ HTML, CSS หรือ JavaScript ของเว็บ ให้กด `r` ในเทอร์มินัล Expo เพื่อโหลดหน้าใหม่
 
 ---
 
