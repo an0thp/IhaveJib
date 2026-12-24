@@ -1504,16 +1504,6 @@
     font-size: 13px;
   }
 
-  .cart-page-list .site-cart-item {
-    grid-template-columns: minmax(0, 1fr) auto !important;
-    grid-template-rows: 280px auto auto !important;
-  }
-
-  .cart-page-list .site-cart-image {
-    width: 100% !important;
-    height: 280px !important;
-  }
-
   .checkout-form:not(.checkout-accordion-form),
   .checkout-summary,
   .terms-content-card {
@@ -2288,5 +2278,124 @@
 
   .diy-product-grid {
     grid-template-columns: 1fr !important;
+  }
+}
+
+/* ===== ตะกร้าสินค้าบนมือถือ ===================================================
+   เดิมลิ้นชักตะกร้า (z-index 9991) อยู่ใต้หัวเว็บมือถือ (11950) และแถบเมนูล่าง
+   (12000) หัวลิ้นชักกับปุ่มจึงถูกบัง และกว้างแค่ 340px เลยเหลือขอบค้างข้าง ๆ
+   บนมือถือจึงทำให้เป็นแผ่นเต็มจอที่ลอยอยู่เหนือทุกอย่างแทน                      */
+@media (max-width: 900px) {
+  .site-cart-backdrop {
+    z-index: 12050;
+  }
+
+  .site-cart-drawer {
+    z-index: 12060;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    box-shadow: none;
+  }
+
+  .site-cart-head {
+    height: 56px;
+    padding: 0 14px;
+    gap: 12px;
+  }
+
+  .site-cart-head > img {
+    width: 23px;
+    height: 23px;
+  }
+
+  .site-cart-head strong {
+    font-size: 15px;
+  }
+
+  .site-cart-close {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
+  }
+
+  /* พื้นหลังเทาอ่อนทำให้ที่ว่างตอนมีสินค้าน้อยไม่ดูโล่งจนเหมือนหน้าพัง */
+  .site-cart-items {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 12px 12px 18px;
+    background: #f4f7fa;
+  }
+
+  .site-cart-item {
+    min-height: 0;
+    grid-template-columns: 40px 70px minmax(0, 1fr) 26px;
+    gap: 12px;
+    border: 0;
+    border-radius: 10px;
+    padding: 14px 12px;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .07);
+  }
+
+  .site-cart-image {
+    width: 70px;
+    height: 74px;
+  }
+
+  .site-cart-item-info {
+    gap: 5px;
+  }
+
+  .site-cart-item-info > a {
+    font-size: 12px;
+  }
+
+  .site-cart-item-info small {
+    font-size: 11px;
+  }
+
+  .site-cart-item-info strong {
+    font-size: 15px;
+  }
+
+  .site-cart-quantity {
+    gap: 6px;
+  }
+
+  .site-cart-quantity button {
+    width: 30px;
+    height: 30px;
+    font-size: 19px;
+  }
+
+  .site-cart-quantity strong {
+    font-size: 13px;
+  }
+
+  .site-cart-remove {
+    font-size: 21px;
+    line-height: 1;
+  }
+
+  .site-cart-footer {
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+    box-shadow: 0 -4px 16px rgba(16, 24, 40, .06);
+  }
+
+  .site-cart-checkout,
+  .site-cart-view {
+    min-height: 46px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+
+  /* ให้กล่อง "ยังไม่มีสินค้า" กินที่ว่างระหว่างหัวกับปุ่มด้านล่าง จะได้อยู่กลางจอ */
+  .site-cart-empty {
+    min-height: calc(100dvh - 260px);
+    background: #f4f7fa;
   }
 }

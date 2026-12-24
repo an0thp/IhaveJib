@@ -103,6 +103,7 @@
       <div class="site-cart-item-info">
         ${item.url ? `<a href="${item.url}">${title}</a>` : `<strong>${title}</strong>`}
         <small>${item.available ? `${money(item.price)} x ${item.quantity}` : "ไม่พร้อมสั่งซื้อ กรุณาลบออกจากตะกร้า"}</small>
+        ${item.available && item.original > item.price ? `<s>${money(item.original * item.quantity)}</s>` : ""}
         ${item.available ? `<strong>${money(item.price * item.quantity)}</strong>` : ""}
       </div>
       <button class="site-cart-remove" type="button" data-cart-action="remove" aria-label="ลบสินค้า">×</button>
