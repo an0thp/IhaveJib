@@ -3,9 +3,14 @@
     "name": "IhaveJib",
     "slug": "ihavejib",
     "version": "1.0.0",
-    "platforms": ["android"],
+    "platforms": [
+      "android"
+    ],
     "android": {
       "package": "com.ihavejib.preview"
-    }
+    },
+    "plugins": [
+      "./plugins/with-web-assets"
+    ]
   }
 }

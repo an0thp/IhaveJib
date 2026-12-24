@@ -19,20 +19,38 @@ server.once("error", (error) => {
   process.exitCode = 1;
 });
 
+// ส่งพอร์ตเว็บเข้า emulator ผ่าน loopback ของเครื่อง Android
+// (ที่อยู่วงแลนอย่าง 10.0.2.2 โดน Local Network Protection ของ Android 16+ บล็อก)
+function connectReverse() {
+  const reverse = spawnSync(adbPath, ["reverse", `tcp:${storefrontPort}`, `tcp:${storefrontPort}`], {
+    encoding: "utf8",
+    timeout: 3000,
+    windowsHide: true,
+  });
+  return { ok: reverse.status === 0, reverse };
+}
+
 server.listen(storefrontPort, "127.0.0.1", () => {
   console.log(`Storefront ready at http://127.0.0.1:${storefrontPort}/`);
-const reverse = spawnSync(adbPath, ["reverse", `tcp:${storefrontPort}`, `tcp:${storefrontPort}`], {
-  encoding: "utf8",
-  timeout: 3000,
-  windowsHide: true,
-});
-  if (reverse.status !== 0) {
-    console.warn("ADB port reverse is not ready yet. Start the Android Emulator, then press A in Expo again.");
-    if (reverse.error?.code === "ETIMEDOUT") console.warn("ADB did not respond within 3 seconds.");
-    else if (reverse.stderr) console.warn(reverse.stderr.trim());
-  } else {
+
+  const first = connectReverse();
+  let reverseReady = first.ok;
+  if (reverseReady) {
     console.log(`ADB reverse ready for http://127.0.0.1:${storefrontPort}/`);
+  } else {
+    console.warn("ยังไม่พบ Android Emulator — จะลองต่อ ADB reverse ให้เองทุก 3 วินาที");
+    if (first.reverse.error?.code === "ETIMEDOUT") console.warn("ADB did not respond within 3 seconds.");
+    else if (first.reverse.stderr) console.warn(first.reverse.stderr.trim());
   }
+
+  // ตรวจซ้ำเรื่อย ๆ เพราะ reverse จะหายไปเมื่อ emulator เพิ่งเปิดหรือรีสตาร์ท
+  const reverseTimer = setInterval(() => {
+    const { ok } = connectReverse();
+    if (ok && !reverseReady) console.log(`ADB reverse ready for http://127.0.0.1:${storefrontPort}/`);
+    reverseReady = ok;
+  }, 3000);
+  if (reverseTimer.unref) reverseTimer.unref();
+
   console.log("After starting an Android Emulator, press A in Expo to open the app.");
 
   const expo = spawn(process.execPath, [expoCli, "start", "--go", "--localhost"], {
@@ -47,11 +65,13 @@ const reverse = spawnSync(adbPath, ["reverse", `tcp:${storefrontPort}`, `tcp:${s
   expo.once("error", (error) => {
     console.error(`Could not start Expo: ${error.message}`);
     process.exitCode = 1;
+    clearInterval(reverseTimer);
     server.close();
   });
 
   expo.once("exit", (code, signal) => {
     process.exitCode = code ?? (signal === "SIGINT" ? 130 : 1);
+    clearInterval(reverseTimer);
     server.close();
   });
 });

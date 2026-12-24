@@ -1,0 +1,7 @@
+build/
+.gradle/
+.idea/
+local.properties
+*.iml
+# ไฟล์เว็บที่คัดลอกมาด้วย scripts/sync-web-assets.cjs
+app/src/main/assets/

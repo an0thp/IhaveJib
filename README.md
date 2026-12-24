@@ -121,6 +121,36 @@ IhaveJib/
 
 แอป Expo SDK 58 อยู่ในโฟลเดอร์ `mobile/` และแสดงเว็บเดิมผ่าน WebView โดยตัวรันเปิดเว็บที่พอร์ต `3100` พร้อมตั้งค่า ADB port reverse ให้ Emulator เรียกเว็บผ่าน `127.0.0.1` ได้ ถ้าแก้ไฟล์ HTML, CSS หรือ JavaScript ของเว็บ ให้กด `r` ในเทอร์มินัล Expo เพื่อโหลดหน้าใหม่
 
+
+### รูปแบบที่ 4: เปิดเป็นโปรเจกต์ Android Studio (แอปติดตั้งจริง ไม่ต้องพึ่งเซิร์ฟเวอร์)
+
+โฟลเดอร์ `android/` คือโปรเจกต์ Android (Gradle) ที่ห่อเว็บทั้งเว็บไว้ใน WebView และฝังไฟล์เว็บไว้ในแอป จึงเปิดใช้งานได้แม้ไม่ได้รัน XAMPP, Node.js หรือ Metro เลย
+
+1. คัดลอกไฟล์เว็บล่าสุดเข้าไปใน assets ของแอปก่อนทุกครั้งที่แก้ HTML / CSS / JavaScript:
+
+   ```powershell
+   npm run android:sync-web
+   ```
+
+2. เปิด **Android Studio → Open** แล้วเลือกโฟลเดอร์ `android` (ไม่ใช่โฟลเดอร์โปรเจกต์ชั้นนอก)
+3. รอ Gradle Sync เสร็จ แล้วกด **Run ▶** เลือก Emulator หรือเครื่องจริงที่ต่ออยู่
+
+สั่งจากเทอร์มินัลโดยตรงก็ได้เช่นกัน:
+
+```powershell
+cd android; ./gradlew assembleDebug
+```
+
+ได้ไฟล์ APK ที่ `android/app/build/outputs/apk/debug/app-debug.apk`
+
+รายละเอียดที่ควรรู้
+
+- แอปโหลดหน้าเว็บผ่าน `WebViewAssetLoader` ที่ `https://appassets.androidplatform.net/assets/www/index.html` แทน `file://` เพราะ `file://` ทำให้ ES module (`import()` ใน `js/account.js`) และ `localStorage` ใช้งานไม่ได้
+- ใช้ที่อยู่ภายในแอปล้วน ๆ จึงไม่ติด Local Network Protection ของ Android 16 ขึ้นไป (ปัญหา `ERR_LOCAL_NETWORK_PERMISSION_MISSING` ตอนเรียก `10.0.2.2`)
+- ลิงก์ออกนอกเว็บ (jib.co.th, LINE, เบอร์โทร) จะเด้งไปเปิดแอปอื่นของเครื่องให้อัตโนมัติ
+- โฟลเดอร์ `android/app/src/main/assets/` ถูก ignore ไว้ใน git เพราะเป็นไฟล์ที่คัดลอกมาจากเว็บ (~14 MB) สั่ง `npm run android:sync-web` เพื่อสร้างใหม่ได้ตลอด
+- ถ้าต้องการโปรเจกต์ native ของฝั่ง Expo (React Native) ให้สั่ง `npm run android:prebuild` ซึ่งจะสร้าง `mobile/android` ให้ **หมายเหตุ:** บน Windows การ build โปรเจกต์นั้นต้องเปิด Long Path ของระบบก่อน ไม่เช่นนั้น CMake จะ error `Filename longer than 260 characters`
+
 ---
 
 ## 🛠️ 6. เทคโนโลยีที่นำมาใช้ (Technologies Used)

@@ -4,6 +4,8 @@
   "description": "JIB Computer Group multi-page storefront built with HTML, CSS, and pure JavaScript",
   "scripts": {
     "start": "node server.js",
-    "expo:android": "node scripts/start-expo.cjs"
+    "expo:android": "node scripts/start-expo.cjs",
+    "android:prebuild": "npm --prefix mobile exec -- expo prebuild --platform android",
+    "android:sync-web": "node scripts/sync-web-assets.cjs"
   }
 }
